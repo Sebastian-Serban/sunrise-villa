@@ -11,7 +11,7 @@
 | Timeline | WordPress site live since ~2025. Rebuild in code (Astro, static) in progress since Nov 2026. |
 | Budget | Minimize paid tools. Free preferred, paid only when clearly justified. |
 
-### Status (24 Nov 2026)
+### Status (26 Nov 2026)
 
 The client saw the new design (mock site) and **rejected it**: they prefer the look of the current
 WordPress site. They are fully on board with leaving WordPress for Astro.
@@ -28,6 +28,12 @@ images) carries over.
 the client ("Sunrise Villa · previzualizare site"). Waiting for Sebastian to share it and for client
 feedback before touching Astro.
 
+**26 Nov 2026:** no client feedback yet; Sebastian decided to start the Astro port anyway. Homepage
+ported on branch `astro` (phone + desktop, RO/EN/DE) with the shared components the other pages
+reuse (header with phone menu, footer with click-to-load map, floating contact buttons, button,
+carousel, pair card, section head). Later the same day: Rooms, Gallery (+ viewer), Contact, Privacy
+and 404 ported too. The whole site is in the port design on `astro`.
+
 ### Pages (new site)
 
 | Page | RO | EN | DE | Canvas | Mock site | Astro |
@@ -41,6 +47,11 @@ feedback before touching Astro.
 
 The table tracks the **rejected new design**. For the port, every page goes through canvas → mock
 site → Astro again in the old look.
+
+| Port design | Canvas | Preview site | Astro |
+|-------------|--------|--------------|-------|
+| Homepage | done | done | done (26 Nov) |
+| Rooms, Gallery (+ viewer), Contact, Privacy, 404 | done | done | done (26 Nov) |
 
 Slugs are translated and defined once in `src/i18n/routes.ts`. EN/DE copy is a draft until reviewed.
 
@@ -218,6 +229,18 @@ Water lilies open during the day, close at evening. Lotus only June-August.
 
 Attraction photos came from the old site: check licences and which aquapark photo is which before launch.
 
+Links used on the homepage (taken from the old site's markup, set as `url` in `src/content/attractions/`):
+
+| Card / tile | URL |
+|-------------|-----|
+| Aquapark President | https://baile-felix.ro/aqua-park |
+| Complex Apollo-Felix | https://www.felixspa.com/en/strand-apollo-felix-2 |
+| Complexul Aquapark Nymphaea | https://www.aquapark-nymphaea.ro/ |
+| Centrul istoric Oradea | https://www.oradeainimagini.ro/de-vizitat/centrul-istoric/ |
+| Lacul cu Nuferi | https://share.google/ltgfFJl3BdLfbScGx (Google short link, as on the old site) |
+| Cetatea Oradea | https://share.google/mLAktjOiL8k1uZNfp (Google short link, as on the old site) |
+| Băile Felix | https://visitbailefelix.com/things-to-do/ |
+
 ### Location Positioning
 
 Core angle: close enough to everything, far enough from the noise. 2 km from center means no resort traffic, no bustle - guests get quiet without sacrificing access.
@@ -367,6 +390,16 @@ Mobile: sticky bottom dock (Sună · WhatsApp · Rezervă), full-screen menu.
 
 ## Subpages
 
+### Port design (current)
+
+- **Camere:** photo banner "Spații de cazare", intro, an "În fiecare cameră" box with the shared amenities, then each room type with three photos, the canvas copy and one "Întreabă de camera …" button (contact form pre-filled via `?camera=dubla|twin|tripla`). Then facilities, CTA over photo, map, footer.
+- **Galerie:** photo banner, filters (Toate, Camere, Grădină, Interior, Din dronă). Phone: two-column grid with tall portrait tiles and every seventh landscape photo across both columns. Desktop: uniform 4:3 grid. All 32 photos. Full-screen viewer (native dialog) with thumbnails, arrows, Esc, swipe on phone, focus kept inside while open.
+- **Contact:** photo banner "Contact & rezervări", dark contact block (phone, WhatsApp, email, reception hours, Booking button), form "Trimite-ne un mesaj" (keeps "Perioada dorită", no country prefix select because `contact.php` has no such field), map, footer. "Bine de știut" and "Cum ajungi" are gone (not in the canvas).
+- **Politica de confidențialitate:** plain single column, texts unchanged from the legal collection.
+- **404:** "404 · Pagina nu a fost găsită" with "Înapoi acasă" and "Vezi camerele"; over a photo on desktop.
+
+### Rejected new design (archived)
+
 - **Camere:** photo hero, then each room type with a 3-photo switcher, chips and amenities, ending in one "Întreabă de camera …" button that opens the contact form with the message pre-filled (`?camera=dubla|twin|tripla`). Tan "În toate camerele" strip, then straight into the footer. No prices, no repeated Call/WhatsApp block (the footer and mobile dock cover that).
 - **Galerie:** masonry grid of 33 photos with filters (Camere, Grădina și piscina, Interior, Din dronă) and a full-screen viewer with thumbnails. No CTA band before the footer. Final version gets the full ~50 photos.
 - **Contact:** "Bine de știut" cards (extra bed, single occupancy, payment and cancellation), "Cum ajungi" with drone photo, then the contact block (with reception hours) + form directly before the footer, like on the homepage.
@@ -439,11 +472,13 @@ Mobile: sticky bottom dock (Sună · WhatsApp · Rezervă), full-screen menu.
 | Content | Content collections (rooms, attractions, reviews, faq, gallery, legal) with Zod 4; localized fields `{ ro, en, de }`, legal texts as Markdown per language |
 | i18n | Astro built-in i18n; UI strings in `src/i18n/ui.ts`; translated slugs in `src/i18n/routes.ts` (links via `pageUrl()`) |
 | Images | `astro:assets` (`<Image>`, `getImage`), constrained layout |
-| Fonts | Self-hosted woff2 in `src/assets/fonts/` via Astro fonts API (preload + size-matched fallbacks) |
+| Fonts | Port design uses the system font stack. The Fraunces/Instrument Sans woff2 files of the rejected design stay in `src/assets/fonts/` but are no longer loaded |
 | Icons | `@lucide/astro` via `AppIcon` |
-| Interactivity | Small custom elements (booking bar, carousel, mobile menu); no UI framework |
+| Interactivity | Small custom elements (carousel, phone menu, click-to-load map, gallery viewer); no UI framework |
 | Lint/format | ESLint (typescript-eslint, astro, jsx-a11y-x) + Prettier; CI runs lint + build |
-| Hosting | Undecided: ClausWeb (FTP) or Cloudflare Pages. contact.php needs PHP, so ClausWeb unless the form moves. |
+| Hosting | ClausWeb (cPanel, LiteSpeed web server, PHP 8.1 for `contact.php`). No SSH/Terminal on the account (checked 1 Dec). |
+| Deploy | GitHub Actions `deploy.yml`, manual run with target `staging` (FTP account `deploy-staging`, subdomain `new.sunrisevilla-felix.com`, folder outside `public_html`) or `production` (account `deploy`, `public_html`, set up at go-live): lint, build, then FTPS sync of `dist/` (SamKirkland/FTP-Deploy-Action, state file on the server). Secrets per GitHub environment: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR`. Staging gets a noindex header. |
+| Server config | `public/.htaccess`: HTTPS + no www, 301 `/politica-de-confidentialitate/` → `/confidentialitate/`, 404 page, gzip, long cache for hashed assets, no-cache for HTML, `display_errors Off`. The old WordPress `.htaccess` had no PHP handler block, only WordPress-sized INI values, so nothing else carries over. LiteSpeed: no `<If>` blocks; test changes on staging. |
 
 ### Current live site (WordPress, being replaced)
 
@@ -473,6 +508,7 @@ Backups: BackupPly Pro → Google Drive, daily, files + DB.
 
 - 9.9/10 on Booking.com, 4.8 from 113 Google reviews; consistent praise for cleanliness, staff, value
 - Booking.com Traveller Review Award 2026
+- The quotes on the site (`src/content/reviews.json`) are all from Google reviews (confirmed by Sebastian, 26 Nov)
 - Reviews are the strongest conversion tool: keep them prominent
 
 ---
@@ -484,12 +520,12 @@ Backups: BackupPly Pro → Google Drive, daily, files + DB.
 3. Breakfast: available paid - confirm details
 4. Group packages / full villa rental: real offerings or just from the client's course?
 5. German spelling: site DE copy uses Swiss spelling (ss); most guests are from Germany/Austria where ß is standard. Decide before DE goes live.
-6. Deployment target: ClausWeb vs. Cloudflare Pages
+6. ~~Deployment target~~ Decided: ClausWeb via GitHub Actions + FTPS (decision 44)
 7. Original photos and video files from the client
-8. Triple room beds: old site says "trei paturi", our data says double + single. Ask the client.
+8. Triple room beds: old site says "trei paturi", our data says double + single. The ported rooms page uses the canvas copy ("trei paturi"). Ask the client.
 9. Parking: old rooms page says "în apropierea pensiunii", homepage says "în incinta pensiunii". Port uses "în incinta" for now.
 10. Which photo is the real "Bufet" photo (port uses a placeholder)
-11. Phone vs old site: gallery uses mixed tile sizes and the phone contact form/section is light, while the old site uses equal tiles and dark. Align if the client notices.
+11. Phone vs old site: gallery uses mixed tile sizes on phone (equal tiles on desktop) and the phone contact form is on a light ground, while the old site uses equal tiles and dark. Implemented as in the canvas; align if the client notices.
 
 ---
 
@@ -503,10 +539,14 @@ Backups: BackupPly Pro → Google Drive, daily, files + DB.
 - [x] New design canvas: old look, fixed, phone first (+ desktop)
 - [x] Preview site of the port
 - [ ] Share the preview with the client, collect feedback
-- [ ] After approval: swap the Astro visual layer to the port design
+- [x] Port the homepage to Astro (started before client feedback, Sebastian's call)
+- [x] Port Rooms, Gallery, Contact, Privacy, 404 to Astro
 - [ ] Review EN/DE copy
 - [ ] Structured data (LodgingBusiness) + per-page meta
-- [ ] 301 redirects for old WordPress URLs
+- [x] 301 redirects for old WordPress URLs (only the privacy slug changed; old sitemap had 5 pages)
+- [ ] Create a dedicated FTP account in cPanel, add the GitHub environments and secrets
+- [ ] Create a test subdomain, deploy to staging, test `contact.php` there
+- [ ] Go live: back up, remove WordPress root `index.php`/`.htaccess`, deploy production, later delete `/wp`
 - [ ] Verify Google Business Profile website URL
 
 ---
@@ -552,3 +592,10 @@ Backups: BackupPly Pro → Google Drive, daily, files + DB.
 | 35 | Aquapark section as horizontal swipe on phone | Two big cards stacked took too much height | 2026-11-25 |
 | 36 | Desktop port follows the old desktop layouts, not a scaled-up phone layout | A scaled-up phone version felt off and less recognisable | 2026-11-25 |
 | 37 | Rooms page uses the old copy, trimmed; shared amenities shown once | Client should recognise the text; repeating identical lists per room was noise | 2026-11-25 |
+| 38 | Start the Astro port before client feedback on the preview | No answer yet; the port is close to the site they already like | 2026-11-26 |
+| 39 | Small RO/EN/DE switch next to "Rezervare acum" on desktop (not in the canvas) | The site has three languages; desktop needs a way to switch | 2026-11-26 |
+| 40 | Aquapark cards and attraction tiles link to the same pages as the old site | Keep what the client already had; links live in the content files | 2026-11-26 |
+| 41 | No Claude attribution in commits or PRs; commits authored as Sebastian | Claude should not show up as author or contributor in the repo (history rewritten 26 Nov) | 2026-11-26 |
+| 42 | Contact form keeps "Perioada dorită" and has no country prefix select, unlike the canvas | `contact.php` and the privacy text expect the dates field and have no prefix field | 2026-11-26 |
+| 43 | Contact page drops "Bine de știut" and "Cum ajungi" | Not in the port canvas | 2026-11-26 |
+| 44 | Host on ClausWeb, deploy via GitHub Actions + FTPS | No SSH on the account; contact.php needs PHP; no build on the server | 2026-12-01 |

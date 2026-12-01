@@ -1,0 +1,12 @@
+{
+	"kind": "attraction",
+	"url": "https://visitbailefelix.com/things-to-do/",
+	"order": 5,
+	"name": {
+		"ro": "Băile Felix",
+		"en": "Băile Felix",
+		"de": "Băile Felix"
+	},
+	"large": false,
+	"image": "../../assets/spaces/pool-aerial.jpg"
+}
