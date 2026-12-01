@@ -476,9 +476,9 @@ Mobile: sticky bottom dock (Sună · WhatsApp · Rezervă), full-screen menu.
 | Icons | `@lucide/astro` via `AppIcon` |
 | Interactivity | Small custom elements (carousel, phone menu, click-to-load map, gallery viewer); no UI framework |
 | Lint/format | ESLint (typescript-eslint, astro, jsx-a11y-x) + Prettier; CI runs lint + build |
-| Hosting | ClausWeb (cPanel, Apache, PHP for `contact.php`). No SSH/Terminal on the account (checked 1 Dec). |
-| Deploy | GitHub Actions `deploy.yml`, manual run with target `staging` or `production`: lint, build, then FTPS sync of `dist/` (SamKirkland/FTP-Deploy-Action, state file on the server). Secrets per GitHub environment: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR`. Staging gets a noindex header. |
-| Server config | `public/.htaccess`: HTTPS + no www, 301 `/politica-de-confidentialitate/` → `/confidentialitate/`, 404 page, gzip, long cache for `/_astro/`, no-cache for HTML. Copy cPanel's MultiPHP handler block into it before the first production deploy. |
+| Hosting | ClausWeb (cPanel, LiteSpeed web server, PHP 8.1 for `contact.php`). No SSH/Terminal on the account (checked 1 Dec). |
+| Deploy | GitHub Actions `deploy.yml`, manual run with target `staging` (FTP account `deploy-staging`, subdomain `new.sunrisevilla-felix.com`, folder outside `public_html`) or `production` (account `deploy`, `public_html`, set up at go-live): lint, build, then FTPS sync of `dist/` (SamKirkland/FTP-Deploy-Action, state file on the server). Secrets per GitHub environment: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR`. Staging gets a noindex header. |
+| Server config | `public/.htaccess`: HTTPS + no www, 301 `/politica-de-confidentialitate/` → `/confidentialitate/`, 404 page, gzip, long cache for hashed assets, no-cache for HTML, `display_errors Off`. The old WordPress `.htaccess` had no PHP handler block, only WordPress-sized INI values, so nothing else carries over. LiteSpeed: no `<If>` blocks; test changes on staging. |
 
 ### Current live site (WordPress, being replaced)
 

@@ -1,10 +1,7 @@
-# Apache config for the static Astro build on ClausWeb (cPanel).
+# Config for the static Astro build on ClausWeb (cPanel, LiteSpeed web server).
 # Deployed with the site from public/; edit here, not on the server.
-#
-# Before the first production deploy: if the old public_html/.htaccess has a
-# "php -- BEGIN cPanel-generated handler" block (MultiPHP Manager), copy that
-# block to the very top of this file, otherwise contact.php may run on another
-# PHP version.
+# LiteSpeed reads .htaccess but not every Apache directive: avoid <If> and
+# other expression blocks, test changes on staging first.
 
 Options -Indexes
 DirectoryIndex index.html index.php
@@ -30,20 +27,30 @@ ErrorDocument 404 /404.html
 	AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
 </IfModule>
 
-# Caching: files in /_astro/ have content hashes in their names, so they can be
-# cached forever. HTML must always be revalidated so changes show up at once.
+# Caching: built assets have a content hash in their name (name.Ab12Cd34.css,
+# photo.Ab12Cd34_Xy9.webp), so they can be cached forever. HTML must always be
+# revalidated so changes show up at once. Later sections win.
 <IfModule mod_headers.c>
 	<FilesMatch "\.html$">
 		Header set Cache-Control "no-cache"
 	</FilesMatch>
-	<If "%{REQUEST_URI} =~ m#^/_astro/#">
-		Header set Cache-Control "public, max-age=31536000, immutable"
-	</If>
 	<FilesMatch "\.(jpe?g|png|webp|avif|svg|ico|mp4|woff2)$">
 		Header set Cache-Control "public, max-age=2592000"
+	</FilesMatch>
+	<FilesMatch "\.[A-Za-z0-9_-]{8}(_[A-Za-z0-9_-]+)?\.(css|js|webp|avif|jpe?g|png|svg|woff2)$">
+		Header set Cache-Control "public, max-age=31536000, immutable"
 	</FilesMatch>
 
 	Header always set X-Content-Type-Options "nosniff"
 	Header always set Referrer-Policy "strict-origin-when-cross-origin"
 	Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# PHP settings for contact.php (cPanel MultiPHP INI block of the old WordPress
+# .htaccess, trimmed: the rest was sized for WordPress uploads).
+<IfModule php8_module>
+	php_flag display_errors Off
+</IfModule>
+<IfModule lsapi_module>
+	php_flag display_errors Off
 </IfModule>
