@@ -476,7 +476,9 @@ Mobile: sticky bottom dock (Sună · WhatsApp · Rezervă), full-screen menu.
 | Icons | `@lucide/astro` via `AppIcon` |
 | Interactivity | Small custom elements (carousel, phone menu, click-to-load map, gallery viewer); no UI framework |
 | Lint/format | ESLint (typescript-eslint, astro, jsx-a11y-x) + Prettier; CI runs lint + build |
-| Hosting | Undecided: ClausWeb (FTP) or Cloudflare Pages. contact.php needs PHP, so ClausWeb unless the form moves. |
+| Hosting | ClausWeb (cPanel, Apache, PHP for `contact.php`). No SSH/Terminal on the account (checked 1 Dec). |
+| Deploy | GitHub Actions `deploy.yml`, manual run with target `staging` or `production`: lint, build, then FTPS sync of `dist/` (SamKirkland/FTP-Deploy-Action, state file on the server). Secrets per GitHub environment: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR`. Staging gets a noindex header. |
+| Server config | `public/.htaccess`: HTTPS + no www, 301 `/politica-de-confidentialitate/` → `/confidentialitate/`, 404 page, gzip, long cache for `/_astro/`, no-cache for HTML. Copy cPanel's MultiPHP handler block into it before the first production deploy. |
 
 ### Current live site (WordPress, being replaced)
 
@@ -518,7 +520,7 @@ Backups: BackupPly Pro → Google Drive, daily, files + DB.
 3. Breakfast: available paid - confirm details
 4. Group packages / full villa rental: real offerings or just from the client's course?
 5. German spelling: site DE copy uses Swiss spelling (ss); most guests are from Germany/Austria where ß is standard. Decide before DE goes live.
-6. Deployment target: ClausWeb vs. Cloudflare Pages
+6. ~~Deployment target~~ Decided: ClausWeb via GitHub Actions + FTPS (decision 44)
 7. Original photos and video files from the client
 8. Triple room beds: old site says "trei paturi", our data says double + single. The ported rooms page uses the canvas copy ("trei paturi"). Ask the client.
 9. Parking: old rooms page says "în apropierea pensiunii", homepage says "în incinta pensiunii". Port uses "în incinta" for now.
@@ -541,7 +543,10 @@ Backups: BackupPly Pro → Google Drive, daily, files + DB.
 - [x] Port Rooms, Gallery, Contact, Privacy, 404 to Astro
 - [ ] Review EN/DE copy
 - [ ] Structured data (LodgingBusiness) + per-page meta
-- [ ] 301 redirects for old WordPress URLs
+- [x] 301 redirects for old WordPress URLs (only the privacy slug changed; old sitemap had 5 pages)
+- [ ] Create a dedicated FTP account in cPanel, add the GitHub environments and secrets
+- [ ] Create a test subdomain, deploy to staging, test `contact.php` there
+- [ ] Go live: back up, remove WordPress root `index.php`/`.htaccess`, deploy production, later delete `/wp`
 - [ ] Verify Google Business Profile website URL
 
 ---
@@ -593,3 +598,4 @@ Backups: BackupPly Pro → Google Drive, daily, files + DB.
 | 41 | No Claude attribution in commits or PRs; commits authored as Sebastian | Claude should not show up as author or contributor in the repo (history rewritten 26 Nov) | 2026-11-26 |
 | 42 | Contact form keeps "Perioada dorită" and has no country prefix select, unlike the canvas | `contact.php` and the privacy text expect the dates field and have no prefix field | 2026-11-26 |
 | 43 | Contact page drops "Bine de știut" and "Cum ajungi" | Not in the port canvas | 2026-11-26 |
+| 44 | Host on ClausWeb, deploy via GitHub Actions + FTPS | No SSH on the account; contact.php needs PHP; no build on the server | 2026-12-01 |

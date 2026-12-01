@@ -1,0 +1,49 @@
+# Apache config for the static Astro build on ClausWeb (cPanel).
+# Deployed with the site from public/; edit here, not on the server.
+#
+# Before the first production deploy: if the old public_html/.htaccess has a
+# "php -- BEGIN cPanel-generated handler" block (MultiPHP Manager), copy that
+# block to the very top of this file, otherwise contact.php may run on another
+# PHP version.
+
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+	# HTTPS and no www
+	RewriteCond %{HTTPS} off [OR]
+	RewriteCond %{HTTP_HOST} ^www\. [NC]
+	RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+	RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+	# Old WordPress URLs. Only the privacy page changed its slug.
+	RewriteRule ^politica-de-confidentialitate/?$ /confidentialitate/ [R=301,L]
+	RewriteRule ^wp-admin(/.*)?$ / [R=301,L]
+	RewriteRule ^wp-login\.php$ / [R=301,L]
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Caching: files in /_astro/ have content hashes in their names, so they can be
+# cached forever. HTML must always be revalidated so changes show up at once.
+<IfModule mod_headers.c>
+	<FilesMatch "\.html$">
+		Header set Cache-Control "no-cache"
+	</FilesMatch>
+	<If "%{REQUEST_URI} =~ m#^/_astro/#">
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</If>
+	<FilesMatch "\.(jpe?g|png|webp|avif|svg|ico|mp4|woff2)$">
+		Header set Cache-Control "public, max-age=2592000"
+	</FilesMatch>
+
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+	Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
