@@ -10,6 +10,10 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
 	RewriteEngine On
 
+	# Leave /.well-known/ alone: cPanel AutoSSL proves domain ownership there over
+	# plain HTTP to renew the certificate, and some checks don't follow redirects.
+	RewriteRule ^\.well-known/ - [L]
+
 	# HTTPS and no www
 	RewriteCond %{HTTPS} off [OR]
 	RewriteCond %{HTTP_HOST} ^www\. [NC]
