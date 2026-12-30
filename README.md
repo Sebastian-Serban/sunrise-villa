@@ -80,5 +80,5 @@ validation, `mail()` to contact@ with Reply-To set to the guest, then a redirect
   booking bar ignores the chosen dates and opens the share link.
 - Privacy policy page, linked from the footer (GDPR).
 - Replace the photos in `src/assets/` with the originals.
-- Videos live in `public/video/` (about 26 MB). If the repo gets heavy, move them to the hosting
-  and keep them out of git.
+- The homepage hero video lives in `public/video/` (1280px wide, plus a portrait 720px crop for
+  phones; no audio). Re-encode from the original footage rather than from these files.

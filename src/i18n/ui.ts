@@ -219,6 +219,8 @@ export const ui = {
 		"footer.rules.reception": `Recepție ${RECEPTION_HOURS}`,
 		"footer.rules.smoking": "Fumatul interzis în interior",
 		"footer.map.directions": "Indicații de drum",
+		// ux sections
+		"a11y.newTab": "(se deschide într-o filă nouă)",
 	},
 	en: {
 		"meta.title": "Sunrise Villa ★★★ | Guesthouse in Băile Felix",
@@ -393,6 +395,8 @@ export const ui = {
 		"footer.rules.reception": `Reception ${RECEPTION_HOURS}`,
 		"footer.rules.smoking": "No smoking indoors",
 		"footer.map.directions": "Directions",
+		// ux sections
+		"a11y.newTab": "(opens in a new tab)",
 	},
 	de: {
 		"meta.title": "Sunrise Villa ★★★ | Pension in Băile Felix",
@@ -568,6 +572,8 @@ export const ui = {
 		"footer.rules.reception": `Empfang ${RECEPTION_HOURS}`,
 		"footer.rules.smoking": "Rauchen im Innenbereich verboten",
 		"footer.map.directions": "Route planen",
+		// ux sections
+		"a11y.newTab": "(öffnet in neuem Tab)",
 	},
 } as const satisfies Record<Lang, Record<string, string>>;
 
