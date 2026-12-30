@@ -1,7 +1,7 @@
 ---
 title: Datenschutzerklärung
 description: Wie Sunrise Villa die Daten aus dem Kontaktformular verwendet. Die Website verwendet keine Cookies.
-updated: November 2026
+updated: December 2026
 ---
 
 ## Wer wir sind
@@ -10,7 +10,7 @@ Diese Website wird von Sunrise Villa betrieben, einer 3-Sterne-Pension an der St
 
 ## Welche personenbezogenen Daten wir erheben und warum
 
-**Kontaktformular.** Wenn Sie das Kontaktformular auf dieser Website verwenden, erheben wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer, den gewünschten Zeitraum und Ihre Nachricht. Diese Daten verwenden wir ausschliesslich, um Ihre Anfrage zu einem Aufenthalt oder zu Sunrise Villa zu beantworten. Für Werbung nutzen wir sie nicht. Daten aus dem Kontaktformular werden 12 Monate aufbewahrt und danach gelöscht.
+**Kontaktformular.** Wenn Sie das Kontaktformular auf dieser Website verwenden, erheben wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer (mit Ländervorwahl), Ihr Anreise- und Abreisedatum und Ihre Nachricht. Diese Daten verwenden wir ausschliesslich, um Ihre Anfrage zu einem Aufenthalt oder zu Sunrise Villa zu beantworten. Für Werbung nutzen wir sie nicht. Daten aus dem Kontaktformular werden 12 Monate aufbewahrt und danach gelöscht.
 
 ## Cookies
 
@@ -20,7 +20,7 @@ Unsere Website verwendet keine Cookies. Schriften und Bilder liegen auf unserem 
 
 Die Google-Karte in der Fusszeile wird erst geladen, wenn Sie auf «Google-Karte anzeigen» klicken. Erst dann verbindet sich Ihr Browser mit Google, das Ihre IP-Adresse erhält und Cookies setzen kann, gemäss der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google<span class="visually-hidden"> (wird in einem neuen Tab geöffnet)</span></a>. Ohne diesen Klick wird nichts an Google übermittelt.
 
-Die Buchungsknöpfe führen zu Booking.com, «In Google Maps öffnen» und «Route planen» öffnen Google Maps. Dort gelten die Datenschutzerklärungen dieser Anbieter.
+Die Buchungsknöpfe führen zu Booking.com. Dort gilt die Datenschutzerklärung dieses Anbieters.
 
 ## An wen wir Ihre Daten weitergeben
 
