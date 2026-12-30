@@ -6,6 +6,8 @@
 import { getCollection } from "astro:content";
 import { pageUrl } from "../i18n/routes";
 import Button from "./Button.astro";
+import { externalAttrs } from "../lib/links";
+import NewTabHint from "./NewTabHint.astro";
 import { PHONE, PHONE_HREF, WHATSAPP_HREF, getLang, useTranslations } from "../i18n/ui";
 
 const lang = getLang(Astro.currentLocale);
@@ -95,7 +97,10 @@ const messages = {
 					<p data-text="network">
 						{t("form.error.network")} <a href={PHONE_HREF}>{PHONE}</a>
 						{" · "}
-						<a href={WHATSAPP_HREF}>WhatsApp</a>
+						<a href={WHATSAPP_HREF} {...externalAttrs(WHATSAPP_HREF)}>
+							WhatsApp
+							<NewTabHint href={WHATSAPP_HREF} />
+						</a>
 					</p>
 				</div>
 

@@ -7,6 +7,8 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import ParallaxImage from "./ParallaxImage.astro";
+import { BANNER_SIZES, BANNER_WIDTHS } from "../lib/hero";
+import { lqipStyle } from "../lib/lqip";
 
 interface Props {
 	image: ImageMetadata;
@@ -16,16 +18,18 @@ interface Props {
 }
 
 const { image, title, lead } = Astro.props;
+// The page passes bannerPreload(image) to <Base preload>, so the photo starts loading first
+const placeholder = await lqipStyle(image);
 ---
 
-<section class="banner">
+<section class="banner lqip" style={placeholder}>
 	<ParallaxImage>
-		<!-- TODO(lqip): pass hero image to Base preload + LQIP background -->
 		<Image
 			src={image}
 			alt=""
-			widths={[640, 960, 1440, 1920, 2400]}
-			sizes="(orientation: portrait) 150vh, 100vw"
+			class="img-fade"
+			widths={BANNER_WIDTHS}
+			sizes={BANNER_SIZES}
 			loading="eager"
 			fetchpriority="high"
 		/>

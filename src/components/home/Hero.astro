@@ -1,17 +1,19 @@
 ---
-import { getImage } from "astro:assets";
+import AppIcon from "../AppIcon.astro";
 import Button from "../Button.astro";
 import { pageUrl } from "../../i18n/routes";
 import { BOOKING_URL, getLang, useTranslations } from "../../i18n/ui";
-import hero from "../../assets/hero.jpg";
+import { HERO_IMAGE, heroPoster } from "../../lib/hero";
+import { lqipStyle } from "../../lib/lqip";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
-// TODO(lqip): pass hero image to Base preload + LQIP background
-const poster = await getImage({ src: hero, width: 1600, format: "webp" });
+// HomePage preloads the same poster file; the blurred placeholder shows until it arrives
+const poster = await heroPoster();
+const placeholder = await lqipStyle(HERO_IMAGE);
 ---
 
-<section class="hero" style={`--hero-poster: url("${poster.src}")`}>
+<section class="hero lqip" style={`--hero-poster: url("${poster.src}"); ${placeholder}`}>
 	<!-- B-roll background: decorative, muted, poster only for reduced motion and data saver -->
 	<video
 		class="hero__video"
@@ -43,6 +45,41 @@ const poster = await getImage({ src: hero, width: 1600, format: "webp" });
 			video.load();
 		})();
 	</script>
+	<!-- WCAG 2.2.2: motion longer than 5 s needs a way to stop it. Shown only when the video runs. -->
+	<button
+		class="hero__toggle"
+		type="button"
+		hidden
+		aria-pressed="false"
+		data-label-pause={t("hero.video.pause")}
+		data-label-play={t("hero.video.play")}
+		aria-label={t("hero.video.pause")}
+	>
+		<span class="hero__toggle-pause">
+			<AppIcon name="Pause" stroke-width={2} />
+		</span>
+		<span class="hero__toggle-play">
+			<AppIcon name="Play" stroke-width={2} />
+		</span>
+	</button>
+	<script is:inline>
+		(() => {
+			const toggle = document.currentScript.previousElementSibling;
+			const video = toggle?.parentElement?.querySelector("video");
+			if (!toggle || !video || !video.querySelector("source[src]")) return;
+			toggle.hidden = false;
+			toggle.addEventListener("click", () => {
+				const pause = !video.paused;
+				if (pause) video.pause();
+				else void video.play();
+				toggle.setAttribute("aria-pressed", String(pause));
+				toggle.setAttribute(
+					"aria-label",
+					pause ? toggle.dataset.labelPlay : toggle.dataset.labelPause,
+				);
+			});
+		})();
+	</script>
 	<div class="hero__scrim"></div>
 	<div class="hero__content">
 		<h1>
@@ -54,9 +91,8 @@ const poster = await getImage({ src: hero, width: 1600, format: "webp" });
 		</h1>
 		<p class="hero__tagline">{t("hero.tagline")}</p>
 		<div class="hero__actions">
-			<Button href={BOOKING_URL} large target="_blank" rel="noopener noreferrer">
+			<Button href={BOOKING_URL} large>
 				{t("cta.bookNow")}
-				<span class="visually-hidden"> {t("a11y.newTab")}</span>
 			</Button>
 			<Button href={pageUrl(lang, "rooms")} variant="outline-photo" large>
 				{t("cta.seeRooms")}
@@ -74,6 +110,40 @@ const poster = await getImage({ src: hero, width: 1600, format: "webp" });
 		min-height: 620px;
 		padding: var(--space-8) var(--page-pad) 40px;
 		color: var(--white);
+	}
+	.hero__toggle {
+		position: absolute;
+		/* Top right: at the bottom it would sit under the floating contact buttons on phones */
+		top: 16px;
+		right: var(--page-pad);
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border: 1px solid rgb(255 255 255 / 0.5);
+		border-radius: 50%;
+		background: rgb(20 17 15 / 0.45);
+		color: var(--white);
+		cursor: pointer;
+		transition: background-color 180ms ease;
+	}
+	.hero__toggle[hidden] {
+		display: none;
+	}
+	.hero__toggle:hover {
+		background: rgb(20 17 15 / 0.7);
+	}
+	.hero__toggle :global(svg) {
+		width: 18px;
+		height: 18px;
+	}
+	.hero__toggle-play,
+	.hero__toggle[aria-pressed="true"] .hero__toggle-pause {
+		display: none;
+	}
+	.hero__toggle[aria-pressed="true"] .hero__toggle-play {
+		display: contents;
 	}
 	.hero__video {
 		position: absolute;

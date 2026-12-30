@@ -23,15 +23,8 @@ const items: { icon: AppIconName; label: string; value: string; href?: string }[
 <section class="contact">
 	<div class="contact__inner">
 		<SectionHead title={t("homeContact.title")} lead={t("homeContact.lead")} />
-		<Button
-			class="contact__book"
-			href={BOOKING_URL}
-			large
-			target="_blank"
-			rel="noopener noreferrer"
-		>
+		<Button class="contact__book" href={BOOKING_URL} large>
 			{t("cta.bookNow")}
-			<span class="visually-hidden"> {t("a11y.newTab")}</span>
 		</Button>
 		<div class="contact__rule" aria-hidden="true"></div>
 		<ul class="contact__list">

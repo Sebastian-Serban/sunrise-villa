@@ -43,12 +43,9 @@ const parks = (await getCollection("attractions"))
 								<span class="card__short">{data.summaryShort?.[lang]}</span>
 							</p>
 							{data.url && (
-								<Button href={data.url} target="_blank" rel="noopener noreferrer">
+								<Button href={data.url}>
 									{t("aquaparks.details")}
-									<span class="visually-hidden">
-										{" "}
-										{data.name[lang]} {t("a11y.newTab")}
-									</span>
+									<span class="visually-hidden"> {data.name[lang]}</span>
 								</Button>
 							)}
 						</div>

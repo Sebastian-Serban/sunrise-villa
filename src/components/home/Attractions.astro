@@ -1,4 +1,5 @@
 ---
+import NewTabHint from "../NewTabHint.astro";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import SectionHead from "../SectionHead.astro";
@@ -40,7 +41,7 @@ const tiles = (await getCollection("attractions"))
 							<span class="tile__label">
 								<span class="tile__name">{data.name[lang]}</span>
 								{data.caption && <span class="tile__caption">{data.caption[lang]}</span>}
-								{data.url && <span class="visually-hidden"> {t("a11y.newTab")}</span>}
+								<NewTabHint href={data.url} />
 							</span>
 						</Tag>
 					</li>

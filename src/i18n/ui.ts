@@ -168,6 +168,8 @@ export const ui = {
 		"cta.text":
 			"Nu lăsa vacanța pe mai târziu. Te așteptăm cu apa pregătită în piscină și o atmosferă creată special pentru odihna ta.",
 		"hero.tagline": "Comfort, liniște și relaxare",
+		"hero.video.pause": "Oprește videoclipul",
+		"hero.video.play": "Pornește videoclipul",
 		"hero.stars": "3 stele",
 		"rooms.prev": "Camera anterioară",
 		"rooms.next": "Camera următoare",
@@ -245,8 +247,6 @@ export const ui = {
 		"form.error.fields": "Verifică câmpurile marcate și trimite din nou.",
 		"form.error.tooFast": "A mers prea repede. Așteaptă câteva secunde și trimite din nou.",
 		"form.error.network": "Nu există conexiune cu serverul. Sună-ne sau scrie-ne pe WhatsApp:",
-		// ux sections
-		"a11y.newTab": "(se deschide într-o filă nouă)",
 	},
 	en: {
 		"meta.title": "Sunrise Villa ★★★ | Guesthouse in Băile Felix",
@@ -370,6 +370,8 @@ export const ui = {
 		"cta.text":
 			"Don't put your holiday off. We'll be waiting with the pool ready and an atmosphere made for your rest.",
 		"hero.tagline": "Comfort, calm and relaxation",
+		"hero.video.pause": "Pause video",
+		"hero.video.play": "Play video",
 		"hero.stars": "3 stars",
 		"rooms.prev": "Previous room",
 		"rooms.next": "Next room",
@@ -447,8 +449,6 @@ export const ui = {
 		"form.error.fields": "Please check the marked fields and send again.",
 		"form.error.tooFast": "That was too quick. Wait a few seconds and send again.",
 		"form.error.network": "We can't reach the server. Call us or write on WhatsApp:",
-		// ux sections
-		"a11y.newTab": "(opens in a new tab)",
 	},
 	de: {
 		"meta.title": "Sunrise Villa ★★★ | Pension in Băile Felix",
@@ -573,6 +573,8 @@ export const ui = {
 		"cta.text":
 			"Verschieben Sie Ihren Urlaub nicht. Wir erwarten Sie mit bereitem Pool und einer Atmosphäre, die für Ihre Erholung geschaffen ist.",
 		"hero.tagline": "Komfort, Ruhe und Entspannung",
+		"hero.video.pause": "Video anhalten",
+		"hero.video.play": "Video abspielen",
 		"hero.stars": "3 Sterne",
 		"rooms.prev": "Vorheriges Zimmer",
 		"rooms.next": "Nächstes Zimmer",
@@ -654,8 +656,6 @@ export const ui = {
 			"Das ging zu schnell. Warten Sie ein paar Sekunden und senden Sie erneut.",
 		"form.error.network":
 			"Der Server ist nicht erreichbar. Rufen Sie uns an oder schreiben Sie auf WhatsApp:",
-		// ux sections
-		"a11y.newTab": "(öffnet in neuem Tab)",
 	},
 } as const satisfies Record<Lang, Record<string, string>>;
 

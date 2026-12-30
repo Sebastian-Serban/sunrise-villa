@@ -9,7 +9,10 @@ import Button from "../Button.astro";
 import ContactForm from "../ContactForm.astro";
 import Footer from "../Footer.astro";
 import Header from "../Header.astro";
+import NewTabHint from "../NewTabHint.astro";
+import { externalAttrs } from "../../lib/links";
 import PageBanner from "../PageBanner.astro";
+import { bannerPreload } from "../../lib/hero";
 import SectionHead from "../SectionHead.astro";
 import heroImage from "../../assets/rooms/room-double.jpg";
 import {
@@ -57,6 +60,7 @@ const channels: {
 	page="contact"
 	title={t("contactPage.meta.title")}
 	description={t("contactPage.meta.description")}
+	preload={bannerPreload(heroImage)}
 >
 	<Header page="contact" />
 	<main>
@@ -79,7 +83,7 @@ const channels: {
 					<ul class="reach__list">
 						{channels.map((c) => (
 							<li class:list={{ "phone-only": c.phoneOnly }}>
-								<a class="item" href={c.href}>
+								<a class="item" href={c.href} {...externalAttrs(c.href)}>
 									<span class="item__icon">
 										<AppIcon name={c.icon} stroke-width={2} />
 									</span>
@@ -96,6 +100,7 @@ const channels: {
 										</span>
 										<span class="item__value">{c.value}</span>
 									</span>
+									<NewTabHint href={c.href} />
 								</a>
 							</li>
 						))}
