@@ -20,6 +20,8 @@ design" (Fraunces, square corners, sweeps) was rejected and is archived; don't u
 
 - Source of truth for layout: the port canvas, snapshot in `tools/port/canvas/` (phone `*-phone` /
   `Main`, desktop `*-desktop`). See `tools/port/README.md`.
+  Exception: the sub-page banners and the homepage hero follow the old site's measurements
+  (decision 45 in the docs), not the canvas.
 - One responsive implementation per page: phone layout below 900px, desktop at 900px and up.
 - Use the tokens in `src/styles/tokens.css` (`tan`, `tan-deep`, `espresso`, `sand`, `background`,
   `ink`, `border`, `on-dark`, ...). No raw hex in components.
