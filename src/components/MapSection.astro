@@ -2,27 +2,50 @@
 /**
  * Placeholder map that loads Google Maps only after a click: no request to Google, no cookies,
  * no consent banner until the visitor asks for it. See the privacy policy.
+ * The preview is a static OpenStreetMap export (src/assets/map-osm.png, the villa at no. 41 in
+ * the centre), which needs the OSM credit shown with it.
  */
+import { Image } from "astro:assets";
 import AppIcon from "./AppIcon.astro";
 import Button from "./Button.astro";
 import { ADDRESS_SHORT, getLang, useTranslations } from "../i18n/ui";
+import { externalAttrs } from "../lib/links";
+import NewTabHint from "./NewTabHint.astro";
+import mapImage from "../assets/map-osm.png";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const title = `Sunrise Villa, ${ADDRESS_SHORT}`;
 // Keyless embed URL; the map's labels follow the page language.
 const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(title)}&hl=${lang}&z=14&output=embed`;
+const osmCopyright = "https://www.openstreetmap.org/copyright";
 ---
 
 <map-embed class="map" data-src={embedUrl} data-title={t("map.iframeTitle")}>
+	<Image
+		class="map__image"
+		src={mapImage}
+		alt=""
+		widths={[640, 1024, 1600, 2008]}
+		sizes="100vw"
+		loading="lazy"
+	/>
 	<div class="map__placeholder">
 		<AppIcon name="MapPin" class="map__pin" stroke-width={1.8} />
 		<p class="map__title">{title}</p>
-		<Button variant="primary" data-load>
+		<Button variant="tan" data-load>
 			{t("map.load")}
 		</Button>
 		<p class="map__note">{t("map.note")}</p>
 	</div>
+	<p class="map__credit">
+		©{" "}
+		<a href={osmCopyright} {...externalAttrs(osmCopyright)}>
+			OpenStreetMap
+			<NewTabHint href={osmCopyright} />
+		</a>{" "}
+		{t("map.osmContributors")}
+	</p>
 </map-embed>
 
 <script>
@@ -36,6 +59,7 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(title)}&hl=
 				iframe.referrerPolicy = "no-referrer-when-downgrade";
 				iframe.allowFullscreen = true;
 				this.replaceChildren(iframe);
+				this.classList.add("is-loaded");
 			});
 		}
 	}
@@ -44,10 +68,50 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(title)}&hl=
 
 <style>
 	.map {
+		position: relative;
 		display: block;
 		height: 300px;
-		background: #e2dace;
-		border-top: 1px solid var(--border);
+		overflow: hidden;
+		background: var(--espresso);
+		color: var(--on-dark-strong);
+	}
+	/* Grey OSM tiles, warmed up a little to fit the palette and darkened for the text on top */
+	.map__image {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		object-fit: cover;
+		object-position: 50% 52%;
+		filter: sepia(0.35) saturate(0.8);
+	}
+	.map:not(.is-loaded)::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(
+			ellipse at center,
+			color-mix(in srgb, var(--espresso) 62%, transparent),
+			color-mix(in srgb, var(--espresso) 88%, transparent) 75%
+		);
+	}
+	.map__placeholder,
+	.map__credit {
+		position: relative;
+		z-index: 1;
+	}
+	.map__credit {
+		position: absolute;
+		right: 8px;
+		bottom: 6px;
+		margin: 0;
+		font-size: 12px;
+		line-height: 1.4;
+		color: var(--on-dark);
+	}
+	.map__credit a {
+		color: inherit;
 	}
 	.map :global(iframe) {
 		width: 100%;
@@ -67,7 +131,7 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(title)}&hl=
 	.map__placeholder :global(.map__pin) {
 		width: 34px;
 		height: 34px;
-		color: var(--tan-deep);
+		color: var(--tan);
 	}
 	.map__placeholder p {
 		margin: 0;
@@ -79,7 +143,7 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(title)}&hl=
 	.map__note {
 		font-size: 14px;
 		line-height: 1.45;
-		color: var(--ink-muted);
+		color: var(--on-dark);
 	}
 	@media (min-width: 900px) {
 		.map {

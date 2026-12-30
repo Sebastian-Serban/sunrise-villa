@@ -61,6 +61,7 @@ a:hover {
 .reviews,
 .attractions,
 .reach,
+.map,
 .viewer {
 	--focus-ring: var(--tan);
 	--skeleton-base: var(--espresso-raised);

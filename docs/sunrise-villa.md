@@ -397,7 +397,7 @@ Mobile: sticky bottom dock (Sună · WhatsApp · Rezervă), full-screen menu.
 - **Camere:** photo banner "Spații de cazare", intro, an "În fiecare cameră" box with the shared amenities, then each room type with three photos, the canvas copy and one "Întreabă de camera …" button (contact form pre-filled via `?camera=dubla|twin|tripla`). Then facilities, CTA over photo, map, footer.
 - **Galerie:** photo banner, filters (Toate, Camere, Grădină, Interior, Din dronă). Phone: two-column grid with tall portrait tiles and every seventh landscape photo across both columns. Desktop: uniform 4:3 grid. All 32 photos. Full-screen viewer (native dialog) with thumbnails, arrows, Esc, swipe on phone, focus kept inside while open.
 - **Contact:** photo banner "Contact & rezervări", dark contact block (phone, WhatsApp, email, reception hours, Booking button), form "Trimite-ne un mesaj", map, footer. "Bine de știut" and "Cum ajungi" are gone (not in the canvas).
-  Form (since 30 Dec): vanilla JS, no framework. Fields: name*, country code select + phone, email*, "Perioada dorită" as two native date fields Sosire/Plecare with a nights count, message*. Inline errors in the page language, sends with `fetch` (JSON from `contact.php`), keeps a draft in `sessionStorage` on error; without JS it still posts and redirects to `#contact-sent` / `#contact-error`. Real mail delivery on ClausWeb still untested.
+  Form (since 30 Dec): vanilla JS, no framework. Fields: name*, country code select + phone, email*, "Perioada dorită" as two native date fields Sosire/Plecare with a nights count, message*. Inline errors in the page language, sends with `fetch` (JSON from `contact.php`), keeps a draft in `sessionStorage` on error; without JS it still posts and redirects to `#contact-sent` / `#contact-error`. A test from staging reached the cPanel mailbox (30 Dec); the rest of the mail flow is still to be discussed.
 - **Politica de confidențialitate:** plain single column, texts unchanged from the legal collection.
 - **404:** "404 · Pagina nu a fost găsită" with "Înapoi acasă" and "Vezi camerele"; over a photo on desktop.
 
@@ -551,8 +551,8 @@ Backups: BackupPly Pro → Google Drive, daily, files + DB.
 - [ ] Create a test subdomain, deploy to staging, test `contact.php` there
 - [ ] Go live: back up, remove WordPress root `index.php`/`.htaccess`, deploy production, later delete `/wp`
 - [ ] Verify Google Business Profile website URL
-- [ ] Map preview image: Sebastian exports it from openstreetmap.org (Share → Image)
-- [ ] Test a real contact form submission on staging
+- [x] Map preview image: OSM export by Sebastian (`src/assets/map-osm.png`, very close zoom; re-export 2–3 levels further out if the surroundings should show)
+- [ ] Contact form on staging: the test message reached the cPanel mailbox (30 Dec); delivery details still to discuss with Sebastian
 
 ---
 
