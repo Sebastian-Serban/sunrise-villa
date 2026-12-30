@@ -211,14 +211,22 @@ const langs = Object.keys(languages) as Lang[];
 		align-self: flex-start;
 		padding: 8px 10px 10px;
 		border-radius: 0 0 12px 12px;
+		/* Transparent border from the start, so the hover border doesn't shift the logo */
+		border: 1px solid transparent;
+		border-top: 0;
 		background: var(--tan);
 		color: var(--espresso);
 		line-height: 0;
 		box-shadow: 0 4px 10px rgb(0 0 0 / 0.18);
-		transition: color 150ms ease;
+		transition:
+			color 180ms ease,
+			background-color 180ms ease,
+			border-color 180ms ease;
 	}
-	/* As on the old site: the monogram lights up to sand */
+	/* As on the old site: the tab turns espresso with a light edge and the monogram lights up */
 	.header__logo:hover {
+		border-color: var(--on-dark-strong);
+		background: var(--espresso);
 		color: var(--on-dark-strong);
 	}
 	.main-start:focus {
@@ -296,6 +304,41 @@ const langs = Object.keys(languages) as Lang[];
 	}
 	.menu[hidden] {
 		display: none;
+	}
+	/* Opening: the panel unrolls downwards from under the bar and the links follow a beat later.
+	   Closing runs it backwards: allow-discrete keeps the panel visible until `hidden` applies. */
+	.menu {
+		clip-path: inset(0 0 -40px 0);
+		transition:
+			clip-path 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			display 320ms allow-discrete;
+	}
+	.menu[hidden] {
+		clip-path: inset(0 0 100% 0);
+	}
+	.menu > * {
+		transition:
+			transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms,
+			opacity 240ms ease 60ms;
+	}
+	.menu[hidden] > * {
+		transform: translateY(-12px);
+		opacity: 0;
+	}
+	@starting-style {
+		.menu:not([hidden]) {
+			clip-path: inset(0 0 100% 0);
+		}
+		.menu:not([hidden]) > * {
+			transform: translateY(-12px);
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.menu,
+		.menu > * {
+			transition: none;
+		}
 	}
 	.menu__nav {
 		display: flex;

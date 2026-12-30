@@ -229,6 +229,18 @@ const style = `--cols-mid:${cols[0]};--cols-wide:${cols[1]};--gap:${gap}px;--ins
 		min-width: 0;
 		scroll-snap-align: start;
 	}
+	/* The track's end padding doesn't count towards the scroll width (the slides overflow the
+	   track), so the last slide would end flush with the screen edge. This spacer replaces it;
+	   the gap before it makes up the rest of --phone-pad. */
+	@media (max-width: 899px) {
+		.carousel:not([data-mobile="stack"]) .carousel__track {
+			padding-inline-end: 0;
+		}
+		.carousel:not([data-mobile="stack"]) .carousel__track::after {
+			content: "";
+			flex: 0 0 calc(var(--phone-pad) - var(--phone-gap));
+		}
+	}
 
 	/* Phone, stacked: no carousel at all */
 	.carousel[data-mobile="stack"] .carousel__viewport {
