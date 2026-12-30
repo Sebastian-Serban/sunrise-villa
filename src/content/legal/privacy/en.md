@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
 description: How Sunrise Villa uses the data sent through the contact form. The site uses no cookies.
-updated: November 2026
+updated: December 2026
 ---
 
 ## Who we are
@@ -10,7 +10,7 @@ This website is operated by Sunrise Villa, a 3-star guesthouse at Str. Mihai Emi
 
 ## What personal data we collect and why
 
-**Contact form.** When you use the contact form on this site, we collect your name, email address, phone number, the dates you are interested in and your message. We use this data only to answer your enquiry about a stay or other information about Sunrise Villa. We do not use it for marketing. Contact form data is kept for 12 months and then deleted.
+**Contact form.** When you use the contact form on this site, we collect your name, email address, phone number (with its country code), your arrival and departure dates and your message. We use this data only to answer your enquiry about a stay or other information about Sunrise Villa. We do not use it for marketing. Contact form data is kept for 12 months and then deleted.
 
 ## Cookies
 
@@ -20,7 +20,7 @@ Our website does not use cookies. Fonts and images are hosted on our own server,
 
 The Google map in the page footer only loads after you press "Show Google map". Only then does your browser connect to Google, which receives your IP address and may set cookies, under [Google's privacy policy](https://policies.google.com/privacy). Without that click, nothing is sent to Google.
 
-The booking buttons lead to Booking.com, and "Open in Google Maps" and "Directions" open Google Maps. Once you are on those sites, their own privacy policies apply.
+The booking buttons lead to Booking.com. Once you are on that site, its own privacy policy applies.
 
 ## Who we share your data with
 
