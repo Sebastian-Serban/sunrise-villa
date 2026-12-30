@@ -6,12 +6,13 @@
 	/* Colour */
 	--background: #f5f5f5; /* page */
 	--sand: #e8e1d7; /* cards (rooms, spaces, reviews), facilities ground */
+	--sand-light: #efeae3; /* highlight of the image loading shimmer */
 	--espresso: #2d2926; /* header, dark sections, footer */
 	--ink: #2f2f2d; /* body text */
 	--ink-soft: #4a4642; /* secondary text on light */
 	--ink-muted: #5e5852; /* small print on light, 5.6:1 on #f5f5f5 */
 	--tan: #c2926d; /* buttons, icon circles, headings on dark. Never small text on light */
-	--tan-hover: #b07f5b;
+	--tan-hover: #cca07d; /* lighter, so espresso text stays readable (6:1) */
 	--tan-deep: #8b5e3c; /* links and small labels on light */
 	--border: #d4c9bc; /* card and input borders */
 	--border-strong: #a89880;
@@ -23,7 +24,7 @@
 
 	/* Brand colours of the floating contact buttons */
 	--call: #2fa84f;
-	--whatsapp: #25d366;
+	--whatsapp: #128c7e; /* WhatsApp dark green: 4.1:1 with the white icon */
 	--mail: #d9473f;
 
 	/* Type: system font stack, bold 700 headings */
