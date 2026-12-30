@@ -3,6 +3,7 @@ import "../styles/global.css";
 import FloatingContact from "../components/FloatingContact.astro";
 import { pageAbsoluteUrl, type Page } from "../i18n/routes";
 import { getLang, languages, useTranslations, type Lang } from "../i18n/ui";
+import { preloadAttrs, type PreloadImage } from "../lib/preload";
 
 interface Props {
 	/** Which page this is, for canonical and hreflang links. */
@@ -11,9 +12,12 @@ interface Props {
 	description?: string;
 	/** Keep out of search results and skip canonical/hreflang (404). */
 	noindex?: boolean;
+	/** Hero photo(s) to fetch before anything in the body, see lib/preload.ts. */
+	preload?: PreloadImage | PreloadImage[];
 }
 
-const { page = "home", title, description, noindex = false } = Astro.props;
+const { page = "home", title, description, noindex = false, preload = [] } = Astro.props;
+const preloads = await Promise.all([preload].flat().map(preloadAttrs));
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const pageTitle = title ?? t("meta.title");
@@ -26,7 +30,25 @@ const canonical = pageAbsoluteUrl(lang, page);
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		{/* Marks images as they load, for the lazy skeletons and the hero fade-in. In the head
+		    so that no load event is missed. */}
+		<script is:inline>
+			{
+				document.documentElement.classList.add("js");
+				const done = (event) => {
+					if (event.target instanceof HTMLImageElement) event.target.classList.add("is-loaded");
+				};
+				document.addEventListener("load", done, true);
+				document.addEventListener("error", done, true);
+			}
+		</script>
+		{preloads.map((attrs) => (
+			<link rel="preload" as="image" fetchpriority="high" {...attrs} />
+		))}
 		<title>{pageTitle}</title>
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="description" content={pageDescription} />
 		{noindex ? (
 			<meta name="robots" content="noindex" />
@@ -46,7 +68,11 @@ const canonical = pageAbsoluteUrl(lang, page);
 		<meta name="theme-color" content="#2d2926" />
 	</head>
 	<body>
+		<a class="skip-link" href="#main">
+			{t("a11y.skip")}
+		</a>
 		<slot />
-		<FloatingContact />
+		{/* The contact page shows the same channels as cards, above the form */}
+		{page !== "contact" && <FloatingContact />}
 	</body>
 </html>

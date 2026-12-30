@@ -1,6 +1,7 @@
 ---
 /** Floating phone / WhatsApp / email buttons, fixed to the bottom right on every page. */
 import AppIcon from "./AppIcon.astro";
+import { externalAttrs } from "../lib/links";
 import { EMAIL, PHONE_HREF, WHATSAPP_HREF, getLang, useTranslations } from "../i18n/ui";
 
 const t = useTranslations(getLang(Astro.currentLocale));
@@ -13,9 +14,8 @@ const t = useTranslations(getLang(Astro.currentLocale));
 	<a
 		class="dock__btn dock__btn--whatsapp"
 		href={WHATSAPP_HREF}
-		target="_blank"
-		rel="noopener"
-		aria-label={t("dock.whatsapp")}
+		{...externalAttrs(WHATSAPP_HREF)}
+		aria-label={`${t("dock.whatsapp")} ${t("link.newTab")}`}
 	>
 		<AppIcon name="MessageCircle" stroke-width={2} />
 	</a>
@@ -33,6 +33,9 @@ const t = useTranslations(getLang(Astro.currentLocale));
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
+	}
+	:global(.menu-open) .dock {
+		visibility: hidden;
 	}
 	.dock__btn {
 		display: flex;

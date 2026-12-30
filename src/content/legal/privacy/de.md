@@ -18,7 +18,7 @@ Unsere Website verwendet keine Cookies. Schriften und Bilder liegen auf unserem 
 
 ## Google-Karte und Links zu anderen Websites
 
-Die Google-Karte in der Fusszeile wird erst geladen, wenn Sie auf «Google-Karte anzeigen» klicken. Erst dann verbindet sich Ihr Browser mit Google, das Ihre IP-Adresse erhält und Cookies setzen kann, gemäss der [Datenschutzerklärung von Google](https://policies.google.com/privacy). Ohne diesen Klick wird nichts an Google übermittelt.
+Die Google-Karte in der Fusszeile wird erst geladen, wenn Sie auf «Google-Karte anzeigen» klicken. Erst dann verbindet sich Ihr Browser mit Google, das Ihre IP-Adresse erhält und Cookies setzen kann, gemäss der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google<span class="visually-hidden"> (wird in einem neuen Tab geöffnet)</span></a>. Ohne diesen Klick wird nichts an Google übermittelt.
 
 Die Buchungsknöpfe führen zu Booking.com, «In Google Maps öffnen» und «Route planen» öffnen Google Maps. Dort gelten die Datenschutzerklärungen dieser Anbieter.
 

@@ -18,7 +18,7 @@ Site-ul nostru nu folosește cookie-uri. Fonturile și imaginile sunt găzduite 
 
 ## Harta Google și linkuri către alte site-uri
 
-În subsolul paginii, harta Google se încarcă doar după ce apăsați butonul „Arată harta Google”. Abia atunci browserul dumneavoastră se conectează la Google, care primește adresa IP și poate seta cookie-uri, conform [politicii de confidențialitate Google](https://policies.google.com/privacy). Fără acest clic, nu se transmite nimic către Google.
+În subsolul paginii, harta Google se încarcă doar după ce apăsați butonul „Arată harta Google”. Abia atunci browserul dumneavoastră se conectează la Google, care primește adresa IP și poate seta cookie-uri, conform <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">politicii de confidențialitate Google<span class="visually-hidden"> (se deschide într-o filă nouă)</span></a>. Fără acest clic, nu se transmite nimic către Google.
 
 Butoanele de rezervare duc pe Booking.com, iar „Deschide în Google Maps” și „Indicații de drum” deschid Google Maps. Odată ajunși pe aceste site-uri, se aplică politicile lor de confidențialitate.
 

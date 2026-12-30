@@ -2,8 +2,11 @@
 /**
  * The site's button. Renders a link when `href` is set, otherwise a <button>.
  * Styles live in src/styles/global.css (.btn, .btn--*), so plain markup with the same
- * classes looks identical.
+ * classes looks identical. Links to other sites open in a new tab (lib/links.ts).
  */
+import NewTabHint from "./NewTabHint.astro";
+import { externalAttrs } from "../lib/links";
+
 interface Props {
 	href?: string;
 	/**
@@ -34,8 +37,9 @@ const classes = ["btn", `btn--${variant}`, { "btn--lg": large, "btn--block": blo
 ---
 
 {href !== undefined ? (
-	<a class:list={classes} href={href} {...rest}>
+	<a class:list={classes} href={href} {...rest} {...externalAttrs(href)}>
 		<slot />
+		<NewTabHint href={href} />
 	</a>
 ) : (
 	<button class:list={classes} type={type} {...rest}>
