@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import BrandIcon from "../BrandIcon.astro";
 import Carousel from "../Carousel.astro";
 import SectionHead from "../SectionHead.astro";
 import { getLang, useTranslations } from "../../i18n/ui";
@@ -22,11 +23,17 @@ const reviews = (await getCollection("reviews")).sort((a, b) => a.data.order - b
 						★
 					</span>
 				</div>
-				<div class="score__label">{t("reviews.google.short")}</div>
+				<div class="score__label">
+					<BrandIcon brand="google" />
+					{t("reviews.google.short")}
+				</div>
 			</div>
 			<div class="score">
 				<div class="score__value">9.9</div>
-				<div class="score__label">{t("reviews.booking.short")}</div>
+				<div class="score__label">
+					<BrandIcon brand="booking" />
+					{t("reviews.booking.short")}
+				</div>
 			</div>
 		</div>
 
@@ -46,7 +53,8 @@ const reviews = (await getCollection("reviews")).sort((a, b) => a.data.order - b
 						<div class="review__stars" role="img" aria-label={t("reviews.stars")}>
 							★★★★★
 						</div>
-						<p>„{data.text}”</p>
+						{/* The reviews are quoted in Romanian on every language version */}
+						<p lang={lang === "ro" ? undefined : "ro"}>„{data.text}”</p>
 						<span class="review__avatar" aria-hidden="true">
 							{data.author.charAt(0).toUpperCase()}
 						</span>
@@ -59,7 +67,10 @@ const reviews = (await getCollection("reviews")).sort((a, b) => a.data.order - b
 		<!-- Desktop: white score boxes below the carousel -->
 		<div class="scores scores--desktop">
 			<div class="score">
-				<div class="score__label">{t("reviews.google.name")}</div>
+				<div class="score__label">
+					<BrandIcon brand="google" />
+					{t("reviews.google.name")}
+				</div>
 				<div class="score__value">
 					4.8{" "}
 					<span class="score__star" aria-hidden="true">
@@ -69,7 +80,10 @@ const reviews = (await getCollection("reviews")).sort((a, b) => a.data.order - b
 				<div class="score__label">{t("reviews.google.count")}</div>
 			</div>
 			<div class="score">
-				<div class="score__label">{t("reviews.booking.name")}</div>
+				<div class="score__label">
+					<BrandIcon brand="booking" />
+					{t("reviews.booking.name")}
+				</div>
 				<div class="score__value">
 					9.9 <span class="score__badge">{t("reviews.booking.badge")}</span>
 				</div>
@@ -99,6 +113,14 @@ const reviews = (await getCollection("reviews")).sort((a, b) => a.data.order - b
 	}
 	.score__star {
 		color: var(--tan);
+	}
+
+	.score__label :global(svg) {
+		display: inline-block;
+		width: 16px;
+		height: 16px;
+		margin-right: 6px;
+		vertical-align: -3px;
 	}
 
 	.scores--phone .score {

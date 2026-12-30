@@ -245,6 +245,8 @@ export const ui = {
 		"form.error.fields": "Verifică câmpurile marcate și trimite din nou.",
 		"form.error.tooFast": "A mers prea repede. Așteaptă câteva secunde și trimite din nou.",
 		"form.error.network": "Nu există conexiune cu serverul. Sună-ne sau scrie-ne pe WhatsApp:",
+		// ux sections
+		"a11y.newTab": "(se deschide într-o filă nouă)",
 	},
 	en: {
 		"meta.title": "Sunrise Villa ★★★ | Guesthouse in Băile Felix",
@@ -445,6 +447,8 @@ export const ui = {
 		"form.error.fields": "Please check the marked fields and send again.",
 		"form.error.tooFast": "That was too quick. Wait a few seconds and send again.",
 		"form.error.network": "We can't reach the server. Call us or write on WhatsApp:",
+		// ux sections
+		"a11y.newTab": "(opens in a new tab)",
 	},
 	de: {
 		"meta.title": "Sunrise Villa ★★★ | Pension in Băile Felix",
@@ -650,6 +654,8 @@ export const ui = {
 			"Das ging zu schnell. Warten Sie ein paar Sekunden und senden Sie erneut.",
 		"form.error.network":
 			"Der Server ist nicht erreichbar. Rufen Sie uns an oder schreiben Sie auf WhatsApp:",
+		// ux sections
+		"a11y.newTab": "(öffnet in neuem Tab)",
 	},
 } as const satisfies Record<Lang, Record<string, string>>;
 
