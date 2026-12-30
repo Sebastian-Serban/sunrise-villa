@@ -85,7 +85,8 @@
 	--photo-placeholder: #d9cfc2;
 	--text-display-xl: 40px;
 	--success: #4f6b51;
-	--error: #a0522d;
+	--error: #8f4726;
+	--error-on-dark: #f2ae8f; /* error text on espresso and on dark inputs */
 }
 
 @media (min-width: 900px) {
