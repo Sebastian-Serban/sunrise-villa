@@ -18,7 +18,7 @@ Our website does not use cookies. Fonts and images are hosted on our own server,
 
 ## Google map and links to other websites
 
-The Google map in the page footer only loads after you press "Show Google map". Only then does your browser connect to Google, which receives your IP address and may set cookies, under [Google's privacy policy](https://policies.google.com/privacy). Without that click, nothing is sent to Google.
+The Google map in the page footer only loads after you press "Show Google map". Only then does your browser connect to Google, which receives your IP address and may set cookies, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a>. Without that click, nothing is sent to Google.
 
 The booking buttons lead to Booking.com, and "Open in Google Maps" and "Directions" open Google Maps. Once you are on those sites, their own privacy policies apply.
 

@@ -2,6 +2,8 @@
 /** Site footer with the click-to-load map above it. Shared by every page. */
 import { pageUrl } from "../i18n/routes";
 import MapSection from "./MapSection.astro";
+import NewTabHint from "./NewTabHint.astro";
+import { externalAttrs } from "../lib/links";
 import { EMAIL, PHONE, PHONE_HREF, SOCIAL_LINKS, getLang, useTranslations } from "../i18n/ui";
 
 interface Props {
@@ -36,7 +38,11 @@ const links = [
 				<ul class="footer__social" aria-label={t("footer.social")}>
 					{SOCIAL_LINKS.map((link) => (
 						<li>
-							<a href={link.href} target="_blank" rel="noopener" aria-label={link.name}>
+							<a
+								href={link.href}
+								{...externalAttrs(link.href)}
+								aria-label={`${link.name} ${t("link.newTab")}`}
+							>
 								{link.name === "Facebook" && <span aria-hidden="true">f</span>}
 								{link.name === "Instagram" && (
 									<svg
@@ -99,10 +105,13 @@ const links = [
 			<span>
 				© {year} Sunrise Villa. {t("footer.rights")}
 			</span>
-			<span>
+			<span class="footer__legal">
 				<a href={pageUrl(lang, "privacy")}>{t("footer.privacy")}</a>
 				{" · "}
-				<a href="https://anpc.ro/">ANPC</a>
+				<a href="https://anpc.ro/" {...externalAttrs("https://anpc.ro/")}>
+					ANPC
+					<NewTabHint href="https://anpc.ro/" />
+				</a>
 			</span>
 		</div>
 	</div>
@@ -210,7 +219,42 @@ const links = [
 		color: var(--tan);
 	}
 
+	/* Phone: links at least 44px tall for touch */
+	@media (max-width: 899px) {
+		.footer__col:not(.footer__col--info) h2 {
+			margin-bottom: 0;
+		}
+		.footer__col:not(.footer__col--info) ul {
+			gap: 0;
+		}
+		.footer__col li a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+			min-width: 44px;
+		}
+		.footer__legal a {
+			display: inline-block;
+			padding-block: 12px;
+		}
+		/* The padding only widens the touch area: the line keeps its height */
+		.footer__legal {
+			margin-block: -6px -12px;
+		}
+		/* Keep the last lines clear of the floating contact buttons */
+		.footer__bottom {
+			padding-right: 40px;
+		}
+	}
+
 	@media (min-width: 900px) {
+		/* Same, between 900px and the width where the buttons sit outside the content */
+		.footer__bottom {
+			padding-right: max(
+				0px,
+				76px - var(--page-pad) - max(0px, (100vw - var(--content-max)) / 2 - var(--page-pad))
+			);
+		}
 		.footer {
 			padding: 72px var(--page-pad) 32px;
 		}
