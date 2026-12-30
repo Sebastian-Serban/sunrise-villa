@@ -9,6 +9,12 @@
 html {
 	-webkit-text-size-adjust: 100%;
 	scroll-behavior: smooth;
+	/* Keep anchors and focused elements out from under the sticky header */
+	scroll-padding-top: calc(var(--header-h) + 8px);
+}
+/* Phone menu open */
+html.menu-open {
+	overflow: hidden;
 }
 
 body {
@@ -41,9 +47,47 @@ a:hover {
 	color: var(--ink);
 }
 
+/*
+ * Focus ring: tan-deep on light grounds. Dark surfaces change --focus-ring (and the image
+ * skeleton colours) for everything inside them; add new dark sections to these lists.
+ */
 :focus-visible {
-	outline: 2px solid var(--tan-deep);
+	outline: 2px solid var(--focus-ring, var(--tan-deep));
 	outline-offset: 3px;
+}
+.bg-espresso,
+.header,
+.footer,
+.reviews,
+.attractions,
+.reach,
+.map,
+.viewer {
+	--focus-ring: var(--tan);
+	--skeleton-base: var(--espresso-raised);
+	--skeleton-shine: var(--line-dark);
+}
+/* Over photos */
+.hero,
+.banner,
+.cta {
+	--focus-ring: var(--white);
+	--skeleton-base: var(--espresso-raised);
+	--skeleton-shine: var(--line-dark);
+}
+/* Dark from 900px only */
+@media (min-width: 900px) {
+	.contact,
+	.message,
+	.away__card {
+		--focus-ring: var(--tan);
+	}
+	/* White text over a lazy photo */
+	.not-found {
+		--focus-ring: var(--tan);
+		--skeleton-base: var(--espresso-raised);
+		--skeleton-shine: var(--line-dark);
+	}
 }
 
 @media (min-width: 900px) {
@@ -149,6 +193,7 @@ a:hover {
  * Port design: 4px radius, 44px tall (48px with btn--lg), tan fill with espresso text.
  */
 .btn {
+	position: relative; /* contains the visually hidden "new tab" note */
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -164,6 +209,16 @@ a:hover {
 	text-decoration: none;
 	white-space: nowrap;
 	cursor: pointer;
+	transition:
+		background-color 180ms ease,
+		color 180ms ease,
+		border-color 180ms ease,
+		box-shadow 180ms ease;
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+	cursor: default;
+	opacity: 0.55;
 }
 .btn--lg {
 	min-height: 48px;
@@ -173,73 +228,154 @@ a:hover {
 	display: flex;
 	width: 100%;
 }
-.btn--tan {
+.btn--tan,
+.btn--tan[aria-disabled="true"]:hover {
 	background: var(--tan);
 	color: var(--espresso);
 }
-.btn--tan:hover {
+.btn--tan:where(:not(:disabled, [aria-disabled="true"])):hover {
 	background: var(--tan-hover);
 	color: var(--espresso);
 }
 /* Outline on light grounds */
-.btn--outline {
+.btn--outline,
+.btn--outline[aria-disabled="true"]:hover {
 	border-color: var(--tan-deep);
 	color: var(--tan-deep);
 }
-.btn--outline:hover {
+.btn--outline:where(:not(:disabled, [aria-disabled="true"])):hover {
 	background: var(--tan-deep);
 	color: var(--white);
 }
 /* Outline on espresso */
-.btn--outline-dark {
+.btn--outline-dark,
+.btn--outline-dark[aria-disabled="true"]:hover {
 	border-color: var(--tan);
 	color: var(--tan);
 }
-.btn--outline-dark:hover {
+.btn--outline-dark:where(:not(:disabled, [aria-disabled="true"])):hover {
 	background: var(--tan);
 	color: var(--espresso);
 }
 /* Outline over a photo */
-.btn--outline-photo {
+.btn--outline-photo,
+.btn--outline-photo[aria-disabled="true"]:hover {
 	border-color: var(--tan);
 	background: rgb(45 41 38 / 0.35);
 	color: var(--white);
 }
-.btn--outline-photo:hover {
+.btn--outline-photo:where(:not(:disabled, [aria-disabled="true"])):hover {
 	background: var(--tan);
 	color: var(--espresso);
 }
 /* Espresso fill on light grounds */
-.btn--primary {
+.btn--primary,
+.btn--primary[aria-disabled="true"]:hover {
 	background: var(--espresso);
 	color: var(--on-dark-strong);
 }
-.btn--primary:hover {
-	background: var(--espresso-hover);
+.btn--primary:where(:not(:disabled, [aria-disabled="true"])):hover {
+	background: var(--espresso-raised);
 	color: var(--on-dark-strong);
 }
-.btn--ghost {
+.btn--ghost,
+.btn--ghost[aria-disabled="true"]:hover {
 	background: transparent;
 	border-color: var(--border-strong);
 	color: var(--ink);
 }
-.btn--ghost:hover {
+.btn--ghost:where(:not(:disabled, [aria-disabled="true"])):hover {
 	background: var(--sand);
 	color: var(--ink);
 }
-.btn--ghost-dark {
+.btn--ghost-dark,
+.btn--ghost-dark[aria-disabled="true"]:hover {
 	background: transparent;
 	border-color: var(--on-dark-muted);
 	color: var(--on-dark-strong);
 }
-.btn--ghost-dark:hover {
+.btn--ghost-dark:where(:not(:disabled, [aria-disabled="true"])):hover {
 	border-color: var(--on-dark-strong);
 	color: var(--on-dark-strong);
+}
+
+/* The CTA's second button has no fill on phones, which would leave dark text on the photo */
+@media (max-width: 899px) {
+	.cta .cta__actions .btn.cta__second:hover {
+		background: var(--tan);
+	}
+}
+
+/* Keyboard users jump past the header */
+.skip-link {
+	position: fixed;
+	top: 8px;
+	left: 8px;
+	z-index: 50;
+	padding: 12px 16px;
+	border-radius: var(--radius-sm);
+	background: var(--white);
+	color: var(--ink);
+	font-weight: 600;
+	box-shadow: var(--shadow-float);
+	transform: translateY(-200%);
+}
+.skip-link:focus {
+	transform: none;
+}
+
+/*
+ * Image loading. Base.astro adds html.js and .is-loaded, so without JS none of this applies.
+ * Lazy photos show a calm shimmer on their own box until they arrive (no layout shift).
+ */
+html.js img[loading="lazy"]:not(.is-loaded, .img-fade, [src$=".svg"]) {
+	background: linear-gradient(
+			100deg,
+			var(--skeleton-base, var(--sand)) 35%,
+			var(--skeleton-shine, var(--sand-light)) 50%,
+			var(--skeleton-base, var(--sand)) 65%
+		)
+		0 0 / 300% 100%;
+	animation: skeleton 1.6s ease-in-out infinite;
+}
+@keyframes skeleton {
+	from {
+		background-position: 100% 0;
+	}
+	to {
+		background-position: 0 0;
+	}
+}
+/* Hero photos: a blurred placeholder behind (lib/lqip.ts), the sharp image fades in */
+.lqip {
+	background-position: center;
+	background-size: cover;
+}
+html.js img.img-fade {
+	opacity: 0;
+	transition: opacity 400ms ease;
+}
+html.js img.img-fade.is-loaded {
+	opacity: 1;
+}
+
+/* Between these widths the carousel arrows would sit under the floating contact buttons */
+@media (min-width: 900px) and (max-width: 1439px) {
+	.wrap:has(sv-carousel) {
+		padding-inline: 76px;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
+	}
+	html.js img[loading="lazy"]:not(.is-loaded, .img-fade, [src$=".svg"]) {
+		background: var(--skeleton-base, var(--sand));
+		animation: none;
+	}
+	html.js img.img-fade {
+		transition: none;
 	}
 }
 
@@ -255,9 +391,4 @@ a:hover {
 
 .app-icon {
 	flex: none;
-}
-
-/* Focus ring that stays visible on espresso grounds */
-.bg-espresso :focus-visible {
-	outline-color: var(--tan);
 }

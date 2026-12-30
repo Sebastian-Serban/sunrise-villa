@@ -1,5 +1,6 @@
 ---
 /** Homepage, shared by every language route. */
+import { heroPoster } from "../../lib/hero";
 import Base from "../../layouts/Base.astro";
 import Footer from "../Footer.astro";
 import Header from "../Header.astro";
@@ -13,9 +14,11 @@ import Hero from "../home/Hero.astro";
 import Reviews from "../home/Reviews.astro";
 import Rooms from "../home/Rooms.astro";
 import Spaces from "../home/Spaces.astro";
+
+const poster = await heroPoster();
 ---
 
-<Base>
+<Base preload={{ href: poster.src }}>
 	<Header page="home" />
 	<main>
 		<Hero />

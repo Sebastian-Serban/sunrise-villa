@@ -151,7 +151,10 @@ class GalleryBrowser extends HTMLElement {
 			...this.items.map((item, i) => {
 				const button = document.createElement("button");
 				button.type = "button";
-				button.setAttribute("aria-label", `${i + 1} / ${this.items.length}`);
+				button.setAttribute(
+					"aria-label",
+					`${i + 1} / ${this.items.length}: ${item.dataset.alt ?? ""}`,
+				);
 				const thumb = document.createElement("img");
 				thumb.src = item.dataset.thumb ?? "";
 				thumb.alt = "";

@@ -1,0 +1,539 @@
+---
+/**
+ * The contact page's enquiry form. Posts to public/contact.php; src/scripts/contact-form.ts
+ * enhances it. "Ask about this room" links arrive with ?camera=<anchor>.
+ */
+import { getCollection } from "astro:content";
+import { pageUrl } from "../i18n/routes";
+import Button from "./Button.astro";
+import { externalAttrs } from "../lib/links";
+import NewTabHint from "./NewTabHint.astro";
+import { PHONE, PHONE_HREF, WHATSAPP_HREF, getLang, useTranslations } from "../i18n/ui";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// Pre-fill texts for ?camera=<anchor>
+const rooms = await getCollection("rooms");
+const enquiries = Object.fromEntries(rooms.map(({ data }) => [data.anchor, data.enquiry[lang]]));
+
+// Country names come from the runtime's locale data, in the page language
+const regions = new Intl.DisplayNames([lang], { type: "region" });
+const dialCodes = [
+	["RO", "+40"],
+	["DE", "+49"],
+	["AT", "+43"],
+	["CH", "+41"],
+	["HU", "+36"],
+	["MD", "+373"],
+	["IT", "+39"],
+	["FR", "+33"],
+	["GB", "+44"],
+	["NL", "+31"],
+	["BE", "+32"],
+	["ES", "+34"],
+	["US", "+1"],
+] as const;
+
+/** Texts the script needs. */
+const messages = {
+	name_required: t("form.error.name"),
+	email_required: t("form.error.email"),
+	email_invalid: t("form.error.emailInvalid"),
+	message_required: t("form.error.message"),
+	phone: t("form.error.phone"),
+	code: t("form.error.code"),
+	date: t("form.error.date"),
+	past: t("form.error.past"),
+	order: t("form.error.order"),
+	nights_one: t("form.nights.one"),
+	nights_few: t("form.nights.few"),
+	nights_other: t("form.nights.other"),
+};
+---
+
+<section
+	id="contact"
+	class="message"
+	aria-labelledby="message-title"
+	data-contact-form
+	data-messages={JSON.stringify(messages)}
+>
+	<div class="message__inner">
+		<h2 id="message-title">{t("contactPage.form.title")}</h2>
+		<p class="message__lead">
+			<span class="desktop-only">{t("contactPage.form.lead")}</span>
+			<span class="phone-only">{t("contactPage.form.lead.short")}</span>
+		</p>
+
+		{/* Shown by :target after a plain POST; the script replaces them */}
+		<p id="contact-sent" class="status status--sent status--noscript" data-noscript-status>
+			{t("form.sent")}
+		</p>
+		<p id="contact-error" class="status status--error status--noscript" data-noscript-status>
+			{t("form.error")}
+		</p>
+
+		<div>
+			<div class="status status--sent success" role="status" tabindex="-1" hidden data-success>
+				<p>{t("form.sent")}</p>
+				<p class="success__reply">{t("form.sent.reply")}</p>
+			</div>
+
+			<form class="form" method="post" action="/contact.php" aria-label={t("form.label")}>
+				<input type="hidden" name="lang" value={lang} />
+				<input type="hidden" name="page" value="contact" />
+				<input type="hidden" name="elapsed" />
+				{/* Honeypot: humans never see or fill this */}
+				<div class="form__trap" aria-hidden="true">
+					<label for="contact-website">Website</label>
+					<input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+				</div>
+
+				<div class="status status--error" role="alert" tabindex="-1" hidden data-alert>
+					<p data-text="failed">{t("form.error")}</p>
+					<p data-text="invalid">{t("form.error.fields")}</p>
+					<p data-text="too_fast">{t("form.error.tooFast")}</p>
+					<p data-text="network">
+						{t("form.error.network")} <a href={PHONE_HREF}>{PHONE}</a>
+						{" · "}
+						<a href={WHATSAPP_HREF} {...externalAttrs(WHATSAPP_HREF)}>
+							WhatsApp
+							<NewTabHint href={WHATSAPP_HREF} />
+						</a>
+					</p>
+				</div>
+
+				<p class="form__legend">
+					<span aria-hidden="true">*</span> {t("form.requiredNote")}
+				</p>
+
+				<div class="field">
+					<label for="contact-name">
+						{t("form.name")}{" "}
+						<span class="field__star" aria-hidden="true">
+							*
+						</span>
+					</label>
+					<input
+						id="contact-name"
+						name="name"
+						type="text"
+						autocomplete="name"
+						maxlength="120"
+						required
+					/>
+					<p class="field__error" id="contact-name-error" hidden></p>
+				</div>
+
+				<div class="field">
+					<label for="contact-phone">{t("form.phone")}</label>
+					<div class="phone">
+						<select
+							class="phone__country"
+							name="phone_country"
+							autocomplete="tel-country-code"
+							aria-label={t("form.countryCode")}
+						>
+							{dialCodes.map(([region, code]) => (
+								<option value={code}>
+									{code} {regions.of(region)}
+								</option>
+							))}
+							<option value="other">{t("form.countryOther")}</option>
+						</select>
+						<input
+							class="phone__other"
+							id="contact-code"
+							name="phone_country_other"
+							type="text"
+							inputmode="tel"
+							maxlength="6"
+							placeholder="+…"
+							aria-label={t("form.countryOtherCode")}
+						/>
+						<input
+							class="phone__number"
+							id="contact-phone"
+							name="phone"
+							type="tel"
+							inputmode="tel"
+							autocomplete="tel-national"
+							maxlength="40"
+						/>
+					</div>
+					<p class="field__error" id="contact-code-error" hidden></p>
+					<p class="field__error" id="contact-phone-error" hidden></p>
+				</div>
+
+				<div class="field">
+					<label for="contact-email">
+						{t("form.email")}{" "}
+						<span class="field__star" aria-hidden="true">
+							*
+						</span>
+					</label>
+					<input
+						id="contact-email"
+						name="email"
+						type="email"
+						autocomplete="email"
+						maxlength="200"
+						required
+					/>
+					<p class="field__error" id="contact-email-error" hidden></p>
+				</div>
+
+				<fieldset class="dates">
+					<legend>{t("form.dates")}</legend>
+					<div class="dates__pair">
+						<div class="field">
+							<label for="contact-arrival">{t("form.arrival")}</label>
+							<input id="contact-arrival" name="arrival" type="date" />
+							<p class="field__error" id="contact-arrival-error" hidden></p>
+						</div>
+						<div class="field">
+							<label for="contact-departure">{t("form.departure")}</label>
+							<input id="contact-departure" name="departure" type="date" />
+							<p class="field__error" id="contact-departure-error" hidden></p>
+						</div>
+					</div>
+					<p class="dates__nights" aria-live="polite" data-nights></p>
+				</fieldset>
+
+				<div class="field">
+					<label for="contact-message">
+						{t("form.message")}{" "}
+						<span class="field__star" aria-hidden="true">
+							*
+						</span>
+					</label>
+					<textarea
+						id="contact-message"
+						name="message"
+						rows="5"
+						maxlength="5000"
+						required
+						data-enquiries={JSON.stringify(enquiries)}
+					></textarea>
+					<p class="field__error" id="contact-message-error" hidden></p>
+				</div>
+
+				<p class="form__privacy">
+					{t("form.privacy")} <a href={pageUrl(lang, "privacy")}>{t("form.privacyLink")}</a>.
+				</p>
+				<Button type="submit" class="form__submit" large>
+					<span data-idle>{t("form.submit")}</span>
+					<span class="sending" data-sending hidden>
+						<span class="sending__spinner" aria-hidden="true"></span>
+						{t("form.sending")}
+					</span>
+				</Button>
+			</form>
+		</div>
+	</div>
+</section>
+
+<script>
+	import "../scripts/contact-form";
+</script>
+
+<style>
+	.desktop-only {
+		display: none;
+	}
+	[hidden] {
+		display: none !important;
+	}
+
+	/* Message form. Phone: light ground. Desktop: espresso, like the contact block. */
+	.message {
+		--field-error: var(--error);
+		/* The success panel sets its own position; scroll anchoring would move the page */
+		overflow-anchor: none;
+		padding: 48px var(--page-pad) 56px;
+	}
+	.message__inner {
+		max-width: 640px;
+		margin-inline: auto;
+	}
+	.message h2 {
+		margin: 0 0 8px;
+		font-size: 28px;
+		line-height: 1.2;
+		font-weight: 700;
+	}
+	.message__lead {
+		margin: 0 0 24px;
+	}
+	.form {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.form__legend {
+		margin: 0;
+		font-size: var(--text-label);
+	}
+	.field {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		min-width: 0;
+	}
+	.field label,
+	.dates legend {
+		font-size: var(--text-small);
+		font-weight: 600;
+	}
+	.field__star,
+	.form__legend span {
+		color: var(--field-error);
+	}
+	.field__error {
+		margin: 0;
+		font-size: var(--text-label);
+		font-weight: 600;
+		line-height: 1.4;
+		color: var(--field-error);
+	}
+	.field input,
+	.field select,
+	.field textarea {
+		width: 100%;
+		min-width: 0;
+		height: 48px;
+		padding: 0 14px;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius-sm);
+		background-color: var(--white);
+		color: var(--ink);
+		font: inherit;
+		font-size: var(--text-body);
+	}
+	.field select {
+		padding: 0 8px;
+	}
+	/* iOS sizes date inputs on its own unless the native look is switched off */
+	.field input[type="date"] {
+		display: block;
+		-webkit-appearance: none;
+		appearance: none;
+		padding: 0 10px;
+	}
+	.field input[type="date"]::-webkit-date-and-time-value {
+		text-align: left;
+	}
+	.field textarea {
+		height: auto;
+		min-height: 130px;
+		padding: 12px 14px;
+		resize: vertical;
+	}
+	.field [aria-invalid="true"] {
+		border-color: var(--field-error);
+		box-shadow: 0 0 0 1px var(--field-error);
+	}
+
+	.phone {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	.field .phone__country {
+		flex: 0 1 42%;
+	}
+	.field .phone__other {
+		flex: 0 0 72px;
+		padding: 0 8px;
+	}
+	.field .phone__number {
+		flex: 1 1 0;
+	}
+	/* The own-code box only when "Other" is picked (works without the script) */
+	.phone:not(:has(option[value="other"]:checked)) .phone__other {
+		display: none;
+	}
+	/* Three controls don't fit a phone: the number moves to its own line */
+	@media (max-width: 899px) {
+		.phone:has(option[value="other"]:checked) .phone__country {
+			flex: 1 1 0;
+		}
+		.phone:has(option[value="other"]:checked) .phone__number {
+			flex-basis: 100%;
+		}
+	}
+
+	.dates {
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	.dates legend {
+		margin-bottom: 8px;
+		padding: 0;
+	}
+	.dates__pair {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		align-items: start;
+		gap: 12px;
+	}
+	.dates__nights {
+		margin: 6px 0 0;
+		font-size: var(--text-small);
+	}
+	.dates__nights:empty {
+		margin: 0;
+	}
+
+	.form__trap {
+		position: absolute;
+		left: -9999px;
+	}
+
+	.status {
+		margin: 0;
+		padding: var(--space-3) var(--space-4);
+		border-radius: var(--radius-sm);
+		background: var(--sand);
+		color: var(--success);
+		font-weight: 600;
+		text-align: left;
+		scroll-margin-top: calc(var(--header-h) + var(--space-4));
+	}
+	.status--error {
+		color: var(--error);
+	}
+	.status p {
+		margin: 0;
+	}
+	.status a {
+		display: inline-block;
+		color: inherit;
+	}
+	/* Two classes: must beat the focus colour of the dark ground on this light box */
+	.message .status:focus-visible {
+		outline-color: var(--tan-deep);
+	}
+	.status--noscript {
+		display: none;
+		margin-bottom: var(--space-4);
+	}
+	.status--noscript:target {
+		display: block;
+	}
+	.success {
+		padding: var(--space-6);
+		font-size: var(--text-body-l);
+	}
+	.success .success__reply {
+		margin-top: var(--space-2);
+		font-size: var(--text-body);
+		font-weight: 400;
+		color: var(--ink);
+	}
+
+	.form__privacy {
+		margin: 0;
+		font-size: var(--text-label);
+		line-height: 1.5;
+		color: var(--ink-muted);
+	}
+	.form :global(.form__submit) {
+		display: flex;
+		width: 100%;
+	}
+	.form :global(.form__submit:disabled) {
+		cursor: progress;
+		opacity: 0.75;
+	}
+	.sending {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+	}
+	.sending__spinner {
+		width: 16px;
+		height: 16px;
+		border: 2px solid currentColor;
+		border-right-color: transparent;
+		border-radius: var(--radius-full);
+		animation: spin 0.8s linear infinite;
+	}
+	@keyframes spin {
+		to {
+			transform: rotate(1turn);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.sending__spinner {
+			display: none;
+		}
+	}
+
+	@media (min-width: 900px) {
+		.phone-only {
+			display: none;
+		}
+		.desktop-only {
+			display: inline;
+		}
+
+		.message {
+			--field-error: var(--error-on-dark);
+			padding: 88px var(--page-pad) 104px;
+			border-top: 1px solid var(--line-dark);
+			background: var(--espresso);
+			color: var(--on-dark-strong);
+		}
+		.message__inner {
+			max-width: 600px;
+		}
+		.message h2 {
+			margin-bottom: 12px;
+			font-size: var(--text-h2);
+			color: var(--tan);
+			text-align: center;
+		}
+		.message__lead {
+			margin-bottom: 36px;
+			color: var(--on-dark);
+			text-align: center;
+		}
+		.form {
+			gap: 18px;
+		}
+		.field input,
+		.field select,
+		.field textarea {
+			height: 50px;
+			border-color: var(--border-strong);
+			background-color: var(--espresso-raised);
+			color: var(--white);
+			/* Light calendar icon, select arrow and dropdown on the dark ground */
+			color-scheme: dark;
+		}
+		.field textarea {
+			height: auto;
+			min-height: 150px;
+		}
+		.message :focus-visible {
+			outline-color: var(--tan);
+		}
+		.form__privacy {
+			color: var(--on-dark-muted);
+		}
+		.form__privacy a {
+			color: var(--tan);
+		}
+		.form :global(.form__submit) {
+			display: inline-flex;
+			width: auto;
+			align-self: center;
+			min-height: 50px;
+			padding-inline: 40px;
+		}
+	}
+</style>

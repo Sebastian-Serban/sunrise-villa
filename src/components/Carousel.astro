@@ -21,7 +21,7 @@ interface Props {
 	dotLabel?: string;
 	/** Phone layout: horizontal swipe row, or a vertical list with no carousel controls. */
 	mobile?: "swipe" | "stack";
-	/** Show dots (one per scroll position). */
+	/** Show dots (one per scroll position). On by default. */
 	dots?: boolean;
 	/** Slides per view from 900px and from 1200px. */
 	cols?: [number, number];
@@ -39,7 +39,7 @@ const {
 	nextLabel,
 	dotLabel = "",
 	mobile = "swipe",
-	dots = false,
+	dots = true,
 	cols = [1, 2],
 	gap = 40,
 	inset = 40,
@@ -87,6 +87,8 @@ const style = `--cols-mid:${cols[0]};--cols-wide:${cols[1]};--gap:${gap}px;--ins
 		private step = 0;
 		private positions = 1;
 		private frame = 0;
+		/** Slide an ongoing smooth scroll is heading to, so quick clicks add up. */
+		private target: number | null = null;
 
 		connectedCallback() {
 			this.viewport = this.querySelector<HTMLElement>("[data-viewport]")!;
@@ -95,8 +97,12 @@ const style = `--cols-mid:${cols[0]};--cols-wide:${cols[1]};--gap:${gap}px;--ins
 			this.next = this.querySelector<HTMLButtonElement>("[data-next]")!;
 			this.dotsEl = this.querySelector<HTMLElement>("[data-dots]");
 
-			this.prev.addEventListener("click", () => this.go(this.index() - this.perView()));
-			this.next.addEventListener("click", () => this.go(this.index() + this.perView()));
+			this.prev.addEventListener("click", () => this.go((this.target ?? this.index()) - 1));
+			this.next.addEventListener("click", () => this.go((this.target ?? this.index()) + 1));
+			// A swipe or wheel scroll replaces whatever the arrows were heading to
+			for (const type of ["pointerdown", "wheel"]) {
+				this.viewport.addEventListener(type, () => (this.target = null), { passive: true });
+			}
 			this.viewport.addEventListener("scroll", () => this.schedule(), { passive: true });
 			this.viewport.addEventListener("keydown", (event) => {
 				if (this.step === 0) return;
@@ -160,6 +166,7 @@ const style = `--cols-mid:${cols[0]};--cols-wide:${cols[1]};--gap:${gap}px;--ins
 		private go(target: number) {
 			if (this.step === 0) return;
 			const i = Math.min(Math.max(target, 0), this.positions - 1);
+			this.target = i;
 			const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 			this.viewport.scrollTo({ left: i * this.step, behavior: reduce ? "auto" : "smooth" });
 		}
@@ -174,6 +181,7 @@ const style = `--cols-mid:${cols[0]};--cols-wide:${cols[1]};--gap:${gap}px;--ins
 
 		private update() {
 			const i = this.index();
+			if (i === this.target) this.target = null;
 			this.prev.setAttribute("aria-disabled", String(i <= 0));
 			this.next.setAttribute("aria-disabled", String(i >= this.positions - 1));
 			this.dotsEl?.querySelectorAll("button").forEach((dot, n) => {
@@ -208,7 +216,7 @@ const style = `--cols-mid:${cols[0]};--cols-wide:${cols[1]};--gap:${gap}px;--ins
 		display: none;
 	}
 	.carousel__viewport:focus-visible {
-		outline: 2px solid var(--tan-deep);
+		outline: 2px solid var(--focus-ring, var(--tan-deep));
 		outline-offset: -2px;
 	}
 	.carousel__track {
@@ -220,6 +228,18 @@ const style = `--cols-mid:${cols[0]};--cols-wide:${cols[1]};--gap:${gap}px;--ins
 		flex: 0 0 80%;
 		min-width: 0;
 		scroll-snap-align: start;
+	}
+	/* The track's end padding doesn't count towards the scroll width (the slides overflow the
+	   track), so the last slide would end flush with the screen edge. This spacer replaces it;
+	   the gap before it makes up the rest of --phone-pad. */
+	@media (max-width: 899px) {
+		.carousel:not([data-mobile="stack"]) .carousel__track {
+			padding-inline-end: 0;
+		}
+		.carousel:not([data-mobile="stack"]) .carousel__track::after {
+			content: "";
+			flex: 0 0 calc(var(--phone-pad) - var(--phone-gap));
+		}
 	}
 
 	/* Phone, stacked: no carousel at all */
@@ -253,7 +273,7 @@ const style = `--cols-mid:${cols[0]};--cols-wide:${cols[1]};--gap:${gap}px;--ins
 		justify-content: center;
 		cursor: pointer;
 	}
-	.carousel__arrow:hover {
+	.carousel__arrow:hover:not([aria-disabled="true"]) {
 		background: var(--tan-hover);
 	}
 	.carousel__arrow[aria-disabled="true"] {
@@ -267,38 +287,41 @@ const style = `--cols-mid:${cols[0]};--cols-wide:${cols[1]};--gap:${gap}px;--ins
 		right: var(--arrow-offset);
 	}
 
+	/* Each dot is a 24x32px button around an 8px dot; the current one stretches to a pill */
 	.carousel__dots {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: center;
-		margin-top: 6px;
+		margin-top: 2px;
 	}
 	.carousel[data-static] .carousel__dots {
 		display: none;
 	}
 	.carousel__dots :global(.carousel__dot) {
-		width: 16px;
-		height: 24px;
+		position: relative;
+		width: 24px;
+		height: 32px;
 		padding: 0;
 		border: 0;
 		background: transparent;
 		cursor: pointer;
-		position: relative;
+		transition: width 250ms ease;
 	}
 	.carousel__dots :global(.carousel__dot)::before {
 		content: "";
 		position: absolute;
-		top: 8px;
-		left: 4px;
-		width: 8px;
-		height: 8px;
+		inset: 12px 8px;
 		border-radius: 4px;
 		background: var(--border);
+		transition:
+			inset 250ms ease,
+			background-color 250ms ease;
 	}
 	.carousel__dots :global(.carousel__dot[aria-current="true"]) {
-		width: 30px;
+		width: 36px;
 	}
 	.carousel__dots :global(.carousel__dot[aria-current="true"])::before {
-		width: 22px;
+		inset-inline: 7px;
 		background: var(--tan);
 	}
 
@@ -320,6 +343,15 @@ const style = `--cols-mid:${cols[0]};--cols-wide:${cols[1]};--gap:${gap}px;--ins
 			/* room for the cards' shadows, which overflow-x would otherwise clip */
 			margin-block: -16px -40px;
 		}
+		/* The viewport is taller than the slides (shadow room), so ring the stage instead */
+		.carousel__viewport:focus-visible {
+			outline: none;
+		}
+		.carousel__stage:has(> .carousel__viewport:focus-visible) {
+			outline: 2px solid var(--focus-ring, var(--tan-deep));
+			outline-offset: 4px;
+			border-radius: var(--radius-lg);
+		}
 		.carousel__track,
 		.carousel[data-mobile="stack"] .carousel__track {
 			flex-direction: row;
@@ -337,7 +369,7 @@ const style = `--cols-mid:${cols[0]};--cols-wide:${cols[1]};--gap:${gap}px;--ins
 			display: none;
 		}
 		.carousel__dots {
-			margin-top: 28px;
+			margin-top: 20px;
 		}
 	}
 	@media (min-width: 1200px) {
@@ -348,6 +380,10 @@ const style = `--cols-mid:${cols[0]};--cols-wide:${cols[1]};--gap:${gap}px;--ins
 	@media (prefers-reduced-motion: reduce) {
 		.carousel__viewport {
 			scroll-behavior: auto;
+		}
+		.carousel__dots :global(.carousel__dot),
+		.carousel__dots :global(.carousel__dot)::before {
+			transition: none;
 		}
 	}
 </style>

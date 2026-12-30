@@ -1,0 +1,13 @@
+---
+/** Screen reader note inside links that open a new tab. Renders nothing for other links. */
+import { getLang, useTranslations } from "../i18n/ui";
+import { isExternal } from "../lib/links";
+
+interface Props {
+	href?: string;
+}
+
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+
+{isExternal(Astro.props.href) && <span class="visually-hidden"> {t("link.newTab")}</span>}

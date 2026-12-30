@@ -8,9 +8,10 @@ import Button from "../Button.astro";
 import Footer from "../Footer.astro";
 import Header from "../Header.astro";
 import PageBanner from "../PageBanner.astro";
+import { bannerPreload } from "../../lib/hero";
 import Cta from "../home/Cta.astro";
 import Facilities from "../home/Facilities.astro";
-import heroImage from "../../assets/rooms/double-bed.jpg";
+import heroImage from "../../assets/rooms/room-double.jpg";
 import { getLang, useTranslations, type UiKey } from "../../i18n/ui";
 
 const lang = getLang(Astro.currentLocale);
@@ -22,13 +23,17 @@ const contact = pageUrl(lang, "contact");
 const shared = ["ac", "tv", "minibar", "hairdryer", "bath", "toiletries"] as const;
 ---
 
-<Base page="rooms" title={t("roomsPage.meta.title")} description={t("roomsPage.meta.description")}>
+<Base
+	page="rooms"
+	title={t("roomsPage.meta.title")}
+	description={t("roomsPage.meta.description")}
+	preload={bannerPreload(heroImage)}
+>
 	<Header page="rooms" />
 	<main>
-		<PageBanner image={heroImage} title={t("roomsPage.title")} lead={t("roomsPage.lead")} tall />
+		<PageBanner image={heroImage} title={t("roomsPage.title")} lead={t("roomsPage.lead")} />
 
 		<section class="intro">
-			<p class="intro__lead">{t("roomsPage.lead")}</p>
 			<div class="shared">
 				<h2 id="shared-title">{t("roomsPage.shared.title")}</h2>
 				<ul class="shared__list" aria-labelledby="shared-title">
@@ -81,10 +86,6 @@ const shared = ["ac", "tv", "minibar", "hairdryer", "bath", "toiletries"] as con
 <style>
 	.intro {
 		padding: 40px var(--page-pad) 8px;
-	}
-	.intro__lead {
-		max-width: 640px;
-		margin: 0 0 22px;
 	}
 	.shared {
 		max-width: 640px;
@@ -185,9 +186,6 @@ const shared = ["ac", "tv", "minibar", "hairdryer", "bath", "toiletries"] as con
 			max-width: calc(var(--content-max) + 2 * var(--page-pad));
 			margin-inline: auto;
 			padding: 56px var(--page-pad) 0;
-		}
-		.intro__lead {
-			display: none;
 		}
 		.shared {
 			max-width: none;

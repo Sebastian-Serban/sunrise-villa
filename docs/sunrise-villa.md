@@ -392,9 +392,12 @@ Mobile: sticky bottom dock (Sună · WhatsApp · Rezervă), full-screen menu.
 
 ### Port design (current)
 
+- **Banners (Camere, Galerie, Contact), since 30 Dec:** match the old site rather than the canvas: 360px min height, text vertically centred and left-aligned at full width, cream 40px title, horizontal dark gradient, photo fixed while scrolling (parallax layer, off under reduced motion). Rooms and Contact use `rooms/room-double.jpg`, Gallery `gallery/facade.jpg`.
+- **Homepage hero, since 30 Dec:** B-roll video back (`public/video/hero-1280.mp4`, `hero-720.mp4` portrait crop, 17 s loop), photo poster, pause button; no video under reduced motion or data saver. ~850px on desktop.
 - **Camere:** photo banner "Spații de cazare", intro, an "În fiecare cameră" box with the shared amenities, then each room type with three photos, the canvas copy and one "Întreabă de camera …" button (contact form pre-filled via `?camera=dubla|twin|tripla`). Then facilities, CTA over photo, map, footer.
 - **Galerie:** photo banner, filters (Toate, Camere, Grădină, Interior, Din dronă). Phone: two-column grid with tall portrait tiles and every seventh landscape photo across both columns. Desktop: uniform 4:3 grid. All 32 photos. Full-screen viewer (native dialog) with thumbnails, arrows, Esc, swipe on phone, focus kept inside while open.
-- **Contact:** photo banner "Contact & rezervări", dark contact block (phone, WhatsApp, email, reception hours, Booking button), form "Trimite-ne un mesaj" (keeps "Perioada dorită", no country prefix select because `contact.php` has no such field), map, footer. "Bine de știut" and "Cum ajungi" are gone (not in the canvas).
+- **Contact:** photo banner "Contact & rezervări", dark contact block (phone, WhatsApp, email, reception hours, Booking button), form "Trimite-ne un mesaj", map, footer. "Bine de știut" and "Cum ajungi" are gone (not in the canvas).
+  Form (since 30 Dec): vanilla JS, no framework. Fields: name*, country code select + phone, email*, "Perioada dorită" as two native date fields Sosire/Plecare with a nights count, message*. Inline errors in the page language, sends with `fetch` (JSON from `contact.php`), keeps a draft in `sessionStorage` on error; without JS it still posts and redirects to `#contact-sent` / `#contact-error`. A test from staging reached the cPanel mailbox (30 Dec); the rest of the mail flow is still to be discussed.
 - **Politica de confidențialitate:** plain single column, texts unchanged from the legal collection.
 - **404:** "404 · Pagina nu a fost găsită" with "Înapoi acasă" and "Vezi camerele"; over a photo on desktop.
 
@@ -548,6 +551,8 @@ Backups: BackupPly Pro → Google Drive, daily, files + DB.
 - [ ] Create a test subdomain, deploy to staging, test `contact.php` there
 - [ ] Go live: back up, remove WordPress root `index.php`/`.htaccess`, deploy production, later delete `/wp`
 - [ ] Verify Google Business Profile website URL
+- [x] Map preview image: OSM export by Sebastian (`src/assets/map-osm.png`, very close zoom; re-export 2–3 levels further out if the surroundings should show)
+- [ ] Contact form on staging: the test message reached the cPanel mailbox (30 Dec); delivery details still to discuss with Sebastian
 
 ---
 
@@ -596,6 +601,11 @@ Backups: BackupPly Pro → Google Drive, daily, files + DB.
 | 39 | Small RO/EN/DE switch next to "Rezervare acum" on desktop (not in the canvas) | The site has three languages; desktop needs a way to switch | 2026-11-26 |
 | 40 | Aquapark cards and attraction tiles link to the same pages as the old site | Keep what the client already had; links live in the content files | 2026-11-26 |
 | 41 | No Claude attribution in commits or PRs; commits authored as Sebastian | Claude should not show up as author or contributor in the repo (history rewritten 26 Nov) | 2026-11-26 |
-| 42 | Contact form keeps "Perioada dorită" and has no country prefix select, unlike the canvas | `contact.php` and the privacy text expect the dates field and have no prefix field | 2026-11-26 |
+| 42 | ~~Contact form keeps "Perioada dorită" and has no country prefix select, unlike the canvas | `contact.php` and the privacy text expect the dates field and have no prefix field~~ (superseded by 46) | 2026-11-26 |
 | 43 | Contact page drops "Bine de știut" and "Cum ajungi" | Not in the port canvas | 2026-11-26 |
 | 44 | Host on ClausWeb, deploy via GitHub Actions + FTPS | No SSH on the account; contact.php needs PHP; no build on the server | 2026-12-01 |
+| 45 | Sub-page banners and the homepage hero follow the old site's measurements, not the port canvas | Sebastian compared staging with the old site; the old banners felt right | 2026-12-30 |
+| 46 | Contact form stays vanilla JS with native date fields and a country code select (supersedes 42) | React or Preact plus a phone library and calendar would cost 50–100+ KB for one form; native date pickers are best on phones | 2026-12-30 |
+| 47 | Homepage hero video back, compressed, with a pause button | Recognisable from the old site; WCAG 2.2.2 needs a way to stop motion over 5 s | 2026-12-30 |
+| 48 | Static map preview from OpenStreetMap instead of the beige placeholder | Google forbids screenshots of its maps; Static Maps API needs billing. OSM needs only an attribution | 2026-12-30 |
+| 49 | External links open in a new tab with `noopener noreferrer` | Guests keep the site open while checking attractions or Booking | 2026-12-30 |

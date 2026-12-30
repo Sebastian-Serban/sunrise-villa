@@ -1,4 +1,5 @@
 ---
+import NewTabHint from "../NewTabHint.astro";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import SectionHead from "../SectionHead.astro";
@@ -19,7 +20,12 @@ const tiles = (await getCollection("attractions"))
 				const Tag = data.url ? "a" : "div";
 				return (
 					<li class:list={["tile", { "tile--first": i === 0, "tile--large": data.large }]}>
-						<Tag class="tile__link" href={data.url}>
+						<Tag
+							class="tile__link"
+							href={data.url}
+							target={data.url ? "_blank" : undefined}
+							rel={data.url ? "noopener noreferrer" : undefined}
+						>
 							<Image
 								class="tile__img"
 								src={data.image}
@@ -33,8 +39,9 @@ const tiles = (await getCollection("attractions"))
 								loading="lazy"
 							/>
 							<span class="tile__label">
-								{data.name[lang]}
+								<span class="tile__name">{data.name[lang]}</span>
 								{data.caption && <span class="tile__caption">{data.caption[lang]}</span>}
+								<NewTabHint href={data.url} />
 							</span>
 						</Tag>
 					</li>
@@ -87,6 +94,32 @@ const tiles = (await getCollection("attractions"))
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		transition: transform 300ms ease;
+	}
+	.tile__name {
+		display: block;
+		text-underline-offset: 4px;
+	}
+	a.tile__link:hover,
+	a.tile__link:focus-visible {
+		color: var(--white);
+	}
+	a.tile__link:hover .tile__name,
+	a.tile__link:focus-visible .tile__name {
+		text-decoration: underline;
+	}
+	@media (hover: hover) {
+		a.tile__link:hover .tile__img {
+			transform: scale(1.04);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.tile__img {
+			transition: none;
+		}
+		a.tile__link:hover .tile__img {
+			transform: none;
+		}
 	}
 	.tile__label {
 		position: absolute;

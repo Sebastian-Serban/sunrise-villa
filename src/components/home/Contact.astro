@@ -97,10 +97,18 @@ const items: { icon: AppIconName; label: string; value: string; href?: string }[
 		font-weight: 600;
 		color: var(--ink);
 		text-decoration: none;
-		overflow-wrap: anywhere;
 	}
 	li a:hover {
 		color: var(--tan-deep);
+	}
+
+	/* Very narrow phones: the address may wrap only here */
+	@media (max-width: 360px) {
+		li a,
+		.contact__value {
+			font-size: 16px;
+			overflow-wrap: anywhere;
+		}
 	}
 
 	/* Desktop: centred on espresso */
@@ -108,7 +116,6 @@ const items: { icon: AppIconName; label: string; value: string; href?: string }[
 		.contact {
 			--head-gap: 28px;
 			padding: 88px var(--page-pad) 96px;
-			border-top: 1px solid #3e3833;
 			background: var(--espresso);
 			color: var(--on-dark-strong);
 			text-align: center;
@@ -134,7 +141,9 @@ const items: { icon: AppIconName; label: string; value: string; href?: string }[
 		}
 		.contact__list {
 			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+			/* Columns sized to their text, so the email address never wraps */
+			grid-template-columns: repeat(3, auto);
+			justify-content: space-evenly;
 			gap: 32px;
 		}
 		li {
