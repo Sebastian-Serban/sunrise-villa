@@ -42,7 +42,15 @@ const parks = (await getCollection("attractions"))
 								<span class="card__long">{data.summary?.[lang]}</span>
 								<span class="card__short">{data.summaryShort?.[lang]}</span>
 							</p>
-							{data.url && <Button href={data.url}>{t("aquaparks.details")}</Button>}
+							{data.url && (
+								<Button href={data.url} target="_blank" rel="noopener noreferrer">
+									{t("aquaparks.details")}
+									<span class="visually-hidden">
+										{" "}
+										{data.name[lang]} {t("a11y.newTab")}
+									</span>
+								</Button>
+							)}
 						</div>
 					</article>
 				))}
@@ -69,6 +77,8 @@ const parks = (await getCollection("attractions"))
 		object-fit: cover;
 	}
 	.card__body {
+		/* Keeps the visually hidden link text inside the scrolling carousel */
+		position: relative;
 		padding: 16px 18px 20px;
 	}
 	h3 {
